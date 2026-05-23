@@ -1,0 +1,16 @@
+name = "bird_financial_32_starter"
+description = """
+Full official BIRD MiniDev financial slice available in the local PostgreSQL
+dataset. The BIRD `financial` db_id contains 32 questions, so this is the
+largest financial-only run without mixing another BIRD domain.
+"""
+results_dir = "benchmark_results/experiments"
+model = "gpt-5.4-mini-2026-03-17"
+update_comparison = false
+
+systems = ["sql_agent_starter"]
+
+[[datasets]]
+kind = "bird"
+db_id = "financial"
+limit = 32

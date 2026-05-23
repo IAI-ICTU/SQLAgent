@@ -1,0 +1,12 @@
+name = "spider_smoke_starter_vs_baseline"
+description = "Small smoke experiment for Spider with the starter agent scaffold and one baseline."
+results_dir = "benchmark_results/experiments"
+baseline = "baseline_v1"
+update_comparison = true
+
+systems = ["sql_agent_starter", "baseline_v1"]
+
+[[datasets]]
+kind = "spider"
+db_id = "concert_singer"
+limit = 5

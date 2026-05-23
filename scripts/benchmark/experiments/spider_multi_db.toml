@@ -1,0 +1,17 @@
+name = "spider_multi_db_core_compare"
+description = "Manifest-driven comparison across multiple Spider databases."
+results_dir = "benchmark_results/experiments"
+baseline = "baseline_v1"
+update_comparison = true
+
+systems = ["sql_agent_starter", "baseline_v1"]
+
+[[datasets]]
+kind = "spider"
+db_id = "concert_singer"
+limit = 20
+
+[[datasets]]
+kind = "spider"
+db_id = "flight_2"
+limit = 20

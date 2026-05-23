@@ -1,0 +1,33 @@
+{
+  "source_database": "sql_agents",
+  "destination_database": "sql_agents_meta",
+  "created_at": "2026-05-04T02:17:24",
+  "format": "jsonl row_to_json per table",
+  "tables": {
+    "conversation_threads": {
+      "exists": true,
+      "rows": 11,
+      "file": "conversation_threads.jsonl"
+    },
+    "conversation_turns": {
+      "exists": true,
+      "rows": 599,
+      "file": "conversation_turns.jsonl"
+    },
+    "memory_items": {
+      "exists": true,
+      "rows": 554,
+      "file": "memory_items.jsonl"
+    },
+    "agent_episodes": {
+      "exists": true,
+      "rows": 351,
+      "file": "agent_episodes.jsonl"
+    },
+    "guardrail_events": {
+      "exists": true,
+      "rows": 251,
+      "file": "guardrail_events.jsonl"
+    }
+  }
+}

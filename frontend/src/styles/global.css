@@ -1,0 +1,97 @@
+/*
+ * Global styles — extracted from the UI kit's index.html so the SPA matches
+ * the original visual language exactly (background, hex grid overlay,
+ * scrollbars, placeholder colour).
+ */
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-void);
+  font-family: 'Nunito Sans', sans-serif;
+  color: var(--text-primary);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--hex-grid-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'%3E%3Cpath d='M30 2L58 17v18L30 50 2 35V17z' fill='none' stroke='%23C8AA6E' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 60px 52px;
+}
+
+body.no-hex-grid::before {
+  display: none;
+}
+
+.micro-checker-bg {
+  background-color: var(--bg-void);
+  background-image:
+    linear-gradient(var(--checker-gold-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--checker-gold-line) 1px, transparent 1px),
+    linear-gradient(var(--checker-teal-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--checker-teal-line) 1px, transparent 1px),
+    var(--page-gradient);
+  background-size: 8px 8px, 8px 8px, 32px 32px, 32px 32px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+
+body.no-hex-grid .micro-checker-bg {
+  background-image: var(--page-gradient);
+  background-size: 100% 100%;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-gold);
+  border-radius: 2px;
+  border: 2px solid var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-200);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-void);
+}
+
+* {
+  scrollbar-color: var(--border-gold) var(--bg-void);
+  scrollbar-width: thin;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--text-disabled);
+}
+
+button {
+  font: inherit;
+}

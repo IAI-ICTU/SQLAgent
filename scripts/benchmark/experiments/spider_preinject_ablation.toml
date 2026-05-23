@@ -1,0 +1,44 @@
+name = "spider_preinject_ablation"
+description = """
+Schema-delivery ablation on Spider dev. Isolates how much of the baseline-vs-agent
+gap comes from the get_schema round-trip versus the agentic overhead itself.
+
+Compared on the same 3 Spider DBs as spider_retry_ablation.toml:
+
+- baseline_v1                    : single LLM, full schema in prompt (control).
+- sql_agent_starter              : ReAct agent that calls get_schema first.
+- sql_agent_starter_preinject    : same agent, but receives full schema in the
+                                   user message when DB has <=12 tables (all Spider
+                                   DBs qualify) — get_schema becomes optional.
+- sql_agent_with_retry           : starter + L3 outer retry.
+- sql_agent_with_retry_preinject : retry variant with preinjected schema.
+
+If preinject EX comes close to baseline EX, the gap is driven by the round-trip;
+if it doesn't, the gap is driven by ReAct overhead/tool reasoning itself.
+"""
+results_dir = "benchmark_results/experiments"
+baseline = "baseline_v1"
+update_comparison = true
+
+systems = [
+  "baseline_v1",
+  "sql_agent_starter",
+  "sql_agent_starter_preinject",
+  "sql_agent_with_retry",
+  "sql_agent_with_retry_preinject",
+]
+
+[[datasets]]
+kind = "spider"
+db_id = "concert_singer"
+limit = 50
+
+[[datasets]]
+kind = "spider"
+db_id = "flight_2"
+limit = 50
+
+[[datasets]]
+kind = "spider"
+db_id = "world_1"
+limit = 50

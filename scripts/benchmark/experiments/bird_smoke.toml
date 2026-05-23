@@ -1,0 +1,34 @@
+name = "bird_smoke_starter_vs_retry"
+description = """
+Smoke benchmark on BIRD MINIDEV (PostgreSQL). Each BIRD database lives as a
+schema in the local `bird_minidev` Postgres database — see
+`scripts/benchmark/convert_bird.py` to import the dump first.
+
+Compares the same 3 systems used in the Spider ablation so cross-dataset
+numbers are directly comparable.
+"""
+results_dir = "benchmark_results/experiments"
+baseline = "baseline_v1"
+update_comparison = true
+
+systems = ["baseline_v1", "sql_agent_starter", "sql_agent_with_retry"]
+
+# Pick a couple of representative BIRD schemas. Other available schemas:
+# california_schools, card_games, codebase_community, debit_card_specializing,
+# european_football_2, financial, formula_1, student_club, superhero,
+# thrombosis_prediction, toxicology.
+
+[[datasets]]
+kind = "bird"
+db_id = "formula_1"
+limit = 50
+
+[[datasets]]
+kind = "bird"
+db_id = "california_schools"
+limit = 50  # only 30 questions available
+
+[[datasets]]
+kind = "bird"
+db_id = "financial"
+limit = 50  # 32 questions available — business domain for diversity

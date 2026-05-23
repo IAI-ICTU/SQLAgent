@@ -1,0 +1,35 @@
+name = "bird_preinject_ablation"
+description = """
+Schema-delivery ablation on BIRD MINIDEV. Mirrors spider_preinject_ablation.
+
+Per dev_tables.json: california_schools=3, financial=8 (both <=12 → preinject
+applies); formula_1=13 (>12 → preinject variant FALLS BACK to normal agent
+behavior and calls get_schema). This lets us read the threshold effect directly
+in the per-DB breakdown.
+"""
+results_dir = "benchmark_results/experiments"
+baseline = "baseline_v1"
+update_comparison = true
+
+systems = [
+  "baseline_v1",
+  "sql_agent_starter",
+  "sql_agent_starter_preinject",
+  "sql_agent_with_retry",
+  "sql_agent_with_retry_preinject",
+]
+
+[[datasets]]
+kind = "bird"
+db_id = "california_schools"
+limit = 50
+
+[[datasets]]
+kind = "bird"
+db_id = "financial"
+limit = 50
+
+[[datasets]]
+kind = "bird"
+db_id = "formula_1"
+limit = 50

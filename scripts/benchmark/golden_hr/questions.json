@@ -1,0 +1,284 @@
+{
+  "schema_source": "scripts/seed/expand_sample_hr_schema.sql",
+  "database": "sql_agents",
+  "schema_name": "public",
+  "version": 1,
+  "created_on": "2026-05-20",
+  "notes": [
+    "expected_intent values: 'sql' (route to sql_agent_starter) or 'analysis' (route to analysis_agent).",
+    "strict_execution=false marks analytical questions where the gold_sql is one reasonable interpretation and execution_accuracy is informational only.",
+    "Question wording aligned with orchestrator rules (analysis keywords for analytical questions, count/list/top for sql)."
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Có bao nhiêu phòng ban trong công ty?",
+      "gold_sql": "SELECT COUNT(*) AS num_departments FROM departments;",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 2,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Liệt kê tên tất cả các văn phòng (offices) theo thứ tự bảng chữ cái.",
+      "gold_sql": "SELECT name FROM offices ORDER BY name;",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 3,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Có bao nhiêu nhân viên hiện đang hoạt động (is_active=true)?",
+      "gold_sql": "SELECT COUNT(*) AS num_active FROM employees WHERE is_active = true;",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 4,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Liệt kê tên các project đang ở trạng thái active.",
+      "gold_sql": "SELECT name FROM projects WHERE status = 'active' ORDER BY name;",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 5,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Có bao nhiêu hợp đồng (contracts) có status là active?",
+      "gold_sql": "SELECT COUNT(*) AS num_active_contracts FROM contracts WHERE status = 'active';",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 6,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Liệt kê tên các client thuộc tier strategic.",
+      "gold_sql": "SELECT name FROM clients WHERE tier = 'strategic' ORDER BY name;",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 7,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Có bao nhiêu invoice đã được thanh toán (status paid)?",
+      "gold_sql": "SELECT COUNT(*) AS num_paid FROM invoices WHERE status = 'paid';",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 8,
+      "category": "easy_single_table",
+      "expected_intent": "sql",
+      "question": "Liệt kê tên các skill thuộc category 'Data'.",
+      "gold_sql": "SELECT name FROM skills WHERE category = 'Data' ORDER BY name;",
+      "difficulty": "easy",
+      "strict_execution": true
+    },
+    {
+      "id": 9,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Mỗi phòng ban có bao nhiêu nhân viên?",
+      "gold_sql": "SELECT d.name AS department, COUNT(e.id) AS num_employees FROM departments d LEFT JOIN employees e ON e.department_id = d.id GROUP BY d.name ORDER BY d.name;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 10,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Lương trung bình của nhân viên theo từng phòng ban.",
+      "gold_sql": "SELECT d.name AS department, ROUND(AVG(e.salary)::numeric, 2) AS avg_salary FROM departments d JOIN employees e ON e.department_id = d.id GROUP BY d.name ORDER BY d.name;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 11,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Top 3 nhân viên có lương cao nhất, kèm tên phòng ban của họ.",
+      "gold_sql": "SELECT e.full_name, e.salary, d.name AS department FROM employees e JOIN departments d ON e.department_id = d.id ORDER BY e.salary DESC, e.full_name LIMIT 3;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 12,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Top 5 project có nhiều assignment nhất.",
+      "gold_sql": "SELECT p.name AS project, COUNT(a.id) AS num_assignments FROM projects p JOIN assignments a ON a.project_id = p.id GROUP BY p.name ORDER BY num_assignments DESC, p.name LIMIT 5;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 13,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Tổng giá trị hợp đồng (annual_value) theo từng vendor, sắp xếp giảm dần.",
+      "gold_sql": "SELECT v.name AS vendor, SUM(c.annual_value) AS total_value FROM vendors v JOIN contracts c ON c.vendor_id = v.id GROUP BY v.name ORDER BY total_value DESC, v.name;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 14,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Mỗi client có bao nhiêu invoice ở trạng thái overdue?",
+      "gold_sql": "SELECT c.name AS client, COUNT(*) AS num_overdue FROM clients c JOIN invoices i ON i.client_id = c.id WHERE i.status = 'overdue' GROUP BY c.name ORDER BY c.name;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 15,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Văn phòng nào có capacity lớn nhất?",
+      "gold_sql": "SELECT name, capacity FROM offices ORDER BY capacity DESC, name LIMIT 1;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 16,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Tổng số giờ time_entries theo từng project, sắp xếp giảm dần.",
+      "gold_sql": "SELECT p.name AS project, SUM(te.hours) AS total_hours FROM projects p JOIN time_entries te ON te.project_id = p.id GROUP BY p.name ORDER BY total_hours DESC, p.name;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 17,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Mỗi nhân viên đã đăng ký bao nhiêu khoá học?",
+      "gold_sql": "SELECT e.full_name AS employee, COUNT(ce.course_id) AS num_courses FROM employees e JOIN course_enrollments ce ON ce.employee_id = e.id GROUP BY e.full_name ORDER BY num_courses DESC, e.full_name;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 18,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Có bao nhiêu support_tickets đang open theo từng priority?",
+      "gold_sql": "SELECT priority, COUNT(*) AS num_open FROM support_tickets WHERE status = 'open' GROUP BY priority ORDER BY priority;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 19,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Rating trung bình của performance review theo từng period.",
+      "gold_sql": "SELECT period, ROUND(AVG(rating)::numeric, 2) AS avg_rating FROM performance_reviews GROUP BY period ORDER BY period;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 20,
+      "category": "medium_join_aggregation",
+      "expected_intent": "sql",
+      "question": "Top 3 nhân viên có tổng expense reports đã reimburse cao nhất.",
+      "gold_sql": "SELECT e.full_name AS employee, SUM(er.total_amount) AS total_reimbursed FROM employees e JOIN expense_reports er ON er.employee_id = e.id WHERE er.status = 'reimbursed' GROUP BY e.full_name ORDER BY total_reimbursed DESC, e.full_name LIMIT 3;",
+      "difficulty": "medium",
+      "strict_execution": true
+    },
+    {
+      "id": 21,
+      "category": "hard_multi_join",
+      "expected_intent": "sql",
+      "question": "Project nào có tổng số giờ time_entries cao nhất, kèm tên client gắn với project đó?",
+      "gold_sql": "SELECT p.name AS project, c.name AS client, SUM(te.hours) AS total_hours FROM projects p JOIN time_entries te ON te.project_id = p.id LEFT JOIN project_clients pc ON pc.project_id = p.id LEFT JOIN clients c ON c.id = pc.client_id GROUP BY p.name, c.name ORDER BY total_hours DESC, p.name LIMIT 1;",
+      "difficulty": "hard",
+      "strict_execution": true
+    },
+    {
+      "id": 22,
+      "category": "hard_multi_join",
+      "expected_intent": "sql",
+      "question": "Top 3 nhân viên đang tham gia nhiều project active nhất.",
+      "gold_sql": "SELECT e.full_name AS employee, COUNT(DISTINCT a.project_id) AS num_active_projects FROM employees e JOIN assignments a ON a.employee_id = e.id JOIN projects p ON p.id = a.project_id WHERE p.status = 'active' GROUP BY e.full_name ORDER BY num_active_projects DESC, e.full_name LIMIT 3;",
+      "difficulty": "hard",
+      "strict_execution": true
+    },
+    {
+      "id": 23,
+      "category": "hard_subquery",
+      "expected_intent": "sql",
+      "question": "Liệt kê các vendor không có hợp đồng (contract) nào ở trạng thái active.",
+      "gold_sql": "SELECT v.name AS vendor FROM vendors v WHERE NOT EXISTS (SELECT 1 FROM contracts c WHERE c.vendor_id = v.id AND c.status = 'active') ORDER BY v.name;",
+      "difficulty": "hard",
+      "strict_execution": true
+    },
+    {
+      "id": 24,
+      "category": "hard_multi_join",
+      "expected_intent": "sql",
+      "question": "Top 5 client theo tổng contract_value, kèm tổng amount các invoice đã thanh toán của client đó.",
+      "gold_sql": "SELECT c.name AS client, COALESCE(SUM(pc.contract_value), 0) AS total_contract, COALESCE((SELECT SUM(i.amount) FROM invoices i WHERE i.client_id = c.id AND i.status='paid'), 0) AS total_paid FROM clients c LEFT JOIN project_clients pc ON pc.client_id = c.id GROUP BY c.id, c.name ORDER BY total_contract DESC, c.name LIMIT 5;",
+      "difficulty": "hard",
+      "strict_execution": true
+    },
+    {
+      "id": 25,
+      "category": "hard_subquery",
+      "expected_intent": "sql",
+      "question": "Phòng ban nào không có OKR ở trạng thái active trong quarter 2024-Q4?",
+      "gold_sql": "SELECT d.name AS department FROM departments d WHERE NOT EXISTS (SELECT 1 FROM okrs o WHERE o.department_id = d.id AND o.quarter = '2024-Q4' AND o.status = 'active') ORDER BY d.name;",
+      "difficulty": "hard",
+      "strict_execution": true
+    },
+    {
+      "id": 26,
+      "category": "hard_multi_join",
+      "expected_intent": "sql",
+      "question": "Liệt kê nhân viên vừa có skill SQL proficiency >= 4, vừa đã hoàn thành khoá học có code TRN-SQL-101.",
+      "gold_sql": "SELECT DISTINCT e.full_name AS employee FROM employees e JOIN employee_skills es ON es.employee_id = e.id JOIN skills s ON s.id = es.skill_id JOIN course_enrollments ce ON ce.employee_id = e.id JOIN training_courses tc ON tc.id = ce.course_id WHERE s.name = 'SQL' AND es.proficiency >= 4 AND tc.code = 'TRN-SQL-101' AND ce.status = 'completed' ORDER BY e.full_name;",
+      "difficulty": "hard",
+      "strict_execution": true
+    },
+    {
+      "id": 27,
+      "category": "analytical",
+      "expected_intent": "analysis",
+      "question": "Phân tích xu hướng số lượng invoice overdue theo từng tháng issued_on trong năm 2024.",
+      "gold_sql": "SELECT TO_CHAR(issued_on, 'YYYY-MM') AS month, COUNT(*) FILTER (WHERE status='overdue') AS num_overdue, COUNT(*) AS num_total FROM invoices WHERE EXTRACT(YEAR FROM issued_on)=2024 GROUP BY month ORDER BY month;",
+      "difficulty": "hard",
+      "strict_execution": false
+    },
+    {
+      "id": 28,
+      "category": "analytical",
+      "expected_intent": "analysis",
+      "question": "So sánh hiệu suất các phòng ban dựa trên rating performance review trung bình.",
+      "gold_sql": "SELECT d.name AS department, ROUND(AVG(pr.rating)::numeric, 2) AS avg_rating, COUNT(pr.id) AS num_reviews FROM departments d JOIN employees e ON e.department_id = d.id JOIN performance_reviews pr ON pr.employee_id = e.id GROUP BY d.name ORDER BY avg_rating DESC;",
+      "difficulty": "hard",
+      "strict_execution": false
+    },
+    {
+      "id": 29,
+      "category": "analytical",
+      "expected_intent": "analysis",
+      "question": "Tìm điểm bất thường trong số giờ time_entries của nhân viên: ai làm vượt mức bình thường?",
+      "gold_sql": "SELECT e.full_name AS employee, SUM(te.hours) AS total_hours FROM employees e JOIN time_entries te ON te.employee_id = e.id GROUP BY e.full_name ORDER BY total_hours DESC;",
+      "difficulty": "hard",
+      "strict_execution": false
+    },
+    {
+      "id": 30,
+      "category": "analytical",
+      "expected_intent": "analysis",
+      "question": "Phân tích các project có rủi ro cao (severity high hoặc critical) và nguyên nhân chính của rủi ro đó.",
+      "gold_sql": "SELECT p.name AS project, pr.title AS risk_title, pr.severity, pr.status FROM project_risks pr JOIN projects p ON p.id = pr.project_id WHERE pr.severity IN ('high','critical') ORDER BY pr.severity DESC, p.name;",
+      "difficulty": "hard",
+      "strict_execution": false
+    }
+  ]
+}

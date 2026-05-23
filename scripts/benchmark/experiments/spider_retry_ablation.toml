@@ -1,0 +1,37 @@
+name = "spider_retry_ablation"
+description = """
+Ablation comparing the contribution of explicit self-correction (outer
+LangGraph retry loop) on Spider dev. Three systems run on the same questions:
+
+- baseline_v1: vanilla LLM with schema in prompt, no agent.
+- sql_agent_starter: ReAct SQL agent with prompt-level "try again" hint
+  (L1 + L2 self-correction layers).
+- sql_agent_with_retry: same as starter but wrapped in the explicit outer
+  retry graph (L1 + L2 + L3).
+
+Used in thesis Chapter 5 to quantify the marginal accuracy gain from each
+self-correction layer.
+"""
+results_dir = "benchmark_results/experiments"
+baseline = "baseline_v1"
+update_comparison = true
+
+systems = ["baseline_v1", "sql_agent_starter", "sql_agent_with_retry"]
+
+# Pick a handful of representative Spider DBs spanning easy/medium/hard
+# schemas. Add more or raise `limit` once the smoke run passes.
+
+[[datasets]]
+kind = "spider"
+db_id = "concert_singer"
+limit = 50  # 45 questions available
+
+[[datasets]]
+kind = "spider"
+db_id = "flight_2"
+limit = 50
+
+[[datasets]]
+kind = "spider"
+db_id = "world_1"
+limit = 50

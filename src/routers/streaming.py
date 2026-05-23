@@ -1,0 +1,572 @@
+"""
+SSE event helpers used by the agents router.
+
+The wire format is:
+
+    {agent: "sql"|"analysis"|"schema"|"brainstorm"|"planner",
+     type:  "route"|"start"|"token"|"tool_start"|"tool_end"|"result"|"message"|"done"|"error",
+     ...payload}
+
+`type` semantics:
+
+- `route`      — emitted once at the very start; carries the orchestrator decision.
+- `start`      — agent has begun executing.
+- `token`      — single LLM streaming chunk (`content`).
+- `tool_start` — a tool call started (`name`, `args`).
+- `tool_end`   — a tool call returned (`name`, `output_preview`).
+- `result`     — structured table result from `execute_sql`
+                 (`columns`, `rows`, `truncated`, `row_count`, `sql`).
+- `message`    — final assistant message (`content`).
+- `done`       — stream is closing cleanly (`elapsed_ms`).
+- `error`      — fatal error (`message`).
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import re
+import time
+import unicodedata
+from collections.abc import AsyncIterator
+from typing import Any, Callable
+
+from src.services.orchestrator import AGENT_FOR_INTENT, Intent, classify_intent
+
+logger = logging.getLogger(__name__)
+
+
+_SQL_FENCE = re.compile(r"```sql\s*(.*?)```", re.IGNORECASE | re.DOTALL)
+_CHART_FENCE = re.compile(r"```chart\s*(.*?)```", re.IGNORECASE | re.DOTALL)
+_CHART_OPEN = re.compile(r"```chart\b", re.IGNORECASE)
+_ANY_FENCE = re.compile(r"```(?:[A-Za-z0-9_-]+)?\s*(.*?)```", re.IGNORECASE | re.DOTALL)
+_INLINE_CODE = re.compile(r"`([^`\n]+)`")
+_SQL_KEYWORDS = (
+    "select",
+    "from",
+    "join",
+    "where",
+    "group by",
+    "order by",
+    "having",
+    "limit",
+    "with",
+    "alter table",
+    "create index",
+    "insert",
+    "update",
+    "delete",
+    "drop",
+)
+_SQL_PREFIXES = ("sql", "query", "cau lenh sql", "truy van")
+_SCHEMA_DDL_KEYWORDS = ("alter table", "create index")
+_SCHEMA_NOOP_SQL_HINTS = (
+    "khong co khuyen nghi",
+    "khong co de xuat",
+    "khong can khuyen nghi",
+    "khong can thay doi",
+    "khong can tao",
+    "khong can alter",
+    "khong can create index",
+    "chua can thay doi",
+    "chi liet ke",
+    "yeu cau chi liet ke",
+    "no recommendation",
+    "no recommendations",
+    "no schema change",
+    "no changes needed",
+    "request only lists",
+)
+_CONTEXT_LIMIT_MARKERS = (
+    "context length",
+    "context_length",
+    "maximum context",
+    "max context",
+    "too many tokens",
+    "token limit",
+    "input is too long",
+)
+_RATE_LIMIT_MARKERS = (
+    "rate limit",
+    "ratelimit",
+    "429",
+    "quota",
+    "insufficient_quota",
+)
+
+
+def sse_event(payload: dict) -> str:
+    """Serialize a payload as a single ``data:`` SSE frame."""
+    return f"data: {json.dumps(payload, ensure_ascii=False, default=str)}\n\n"
+
+
+def _emit(payload: dict, event_sink: Callable[[dict], None] | None = None) -> str:
+    if event_sink is not None:
+        event_sink(payload)
+    return sse_event(payload)
+
+
+def _agent_short(agent_profile: str) -> str:
+    return {
+        "sql_agent_starter":     "sql",
+        "sql_agent_with_retry":  "sql",
+        "analysis_agent":        "analysis",
+        "schema_advisor_agent":  "schema",
+        "brainstorm_agent":      "brainstorm",
+        "planner_agent":         "planner",
+    }.get(agent_profile, agent_profile)
+
+
+def _truncate(value: Any, limit: int = 600) -> str:
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "…"
+
+
+def strip_sql_artifacts(text: str) -> str:
+    """
+    Remove SQL snippets from user-facing assistant prose.
+
+    `result.sql` remains untouched elsewhere; this helper is only for the
+    natural-language token aggregate/message that users read in chat.
+    """
+    if not text:
+        return ""
+
+    cleaned = _SQL_FENCE.sub("", text)
+
+    def remove_sql_fence(match: re.Match[str]) -> str:
+        body = match.group(1).strip()
+        return "" if _looks_like_sql(body) else match.group(0)
+
+    cleaned = _ANY_FENCE.sub(remove_sql_fence, cleaned)
+    cleaned = _INLINE_CODE.sub(
+        lambda match: "" if _looks_like_sql(match.group(1)) else match.group(0),
+        cleaned,
+    )
+
+    kept_lines: list[str] = []
+    for line in cleaned.splitlines():
+        stripped = line.strip()
+        normalized = _normalize_for_sql_detection(stripped)
+        if not stripped:
+            kept_lines.append(line)
+            continue
+        if _is_sql_prefix_line(normalized) or _is_prefixed_sql_statement(normalized):
+            continue
+        if _looks_like_sql(stripped):
+            continue
+        kept_lines.append(line)
+
+    cleaned = "\n".join(kept_lines)
+    return _cleanup_user_text(cleaned)
+
+
+def ensure_chart_artifact(text: str, chart_block: str | None) -> str:
+    """
+    Preserve the chart generated by make_chart in the final assistant message.
+
+    Small/older models sometimes call the tool correctly but then stream only
+    an opening ```chart fence, or forget to paste the returned block. The tool
+    output is canonical, so repair the final text before it reaches the UI.
+    """
+    if not text or not chart_block:
+        return text or ""
+
+    chart = chart_block.strip()
+    if not _CHART_FENCE.fullmatch(chart):
+        return text
+
+    if _CHART_FENCE.search(text):
+        return text
+
+    open_match = _CHART_OPEN.search(text)
+    if open_match:
+        before = text[:open_match.start()].rstrip()
+        tail = _tail_after_loose_chart_json(text[open_match.end():])
+        return "\n\n".join(part for part in (before, chart, tail) if part)
+
+    parts = text.split("\n\n", 1)
+    if len(parts) == 1:
+        return f"{parts[0].rstrip()}\n\n{chart}"
+    return f"{parts[0].rstrip()}\n\n{chart}\n\n{parts[1].lstrip()}"
+
+
+def _tail_after_loose_chart_json(value: str) -> str:
+    text = value.lstrip()
+    if not text:
+        return ""
+    if not text.startswith("{"):
+        return text.strip()
+
+    end = _balanced_json_end(text)
+    if end is None:
+        return ""
+
+    tail = text[end:].lstrip()
+    if tail.startswith("```"):
+        tail = tail[3:]
+    return tail.strip()
+
+
+def _balanced_json_end(value: str) -> int | None:
+    depth = 0
+    in_string = False
+    escaped = False
+
+    for index, char in enumerate(value):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return index + 1
+
+    return None
+
+
+def strip_noop_schema_sql_artifacts(text: str) -> str:
+    """
+    Remove placeholder Schema Advisor SQL fences while preserving real DDL.
+
+    Schema advice may legitimately include `ALTER TABLE` / `CREATE INDEX`
+    recommendations for the dedicated panel, but a comment-only SQL block such
+    as "-- no recommendation" is prose noise and should not reach chat output
+    or memory.
+    """
+    if not text:
+        return ""
+
+    def remove_noop_sql_fence(match: re.Match[str]) -> str:
+        body = match.group(1).strip()
+        return "" if _is_noop_schema_sql_recommendation(body) else match.group(0)
+
+    cleaned = _SQL_FENCE.sub(remove_noop_sql_fence, text)
+    return _cleanup_user_text(cleaned)
+
+
+def _extract_last_sql(message_text: str, last_tool_args: dict[str, Any] | None) -> str | None:
+    """Best-effort: pick the SQL from the last execute_sql call, or from a fenced block."""
+    if last_tool_args and "query" in last_tool_args:
+        return str(last_tool_args["query"]).strip()
+    if not message_text:
+        return None
+    match = _SQL_FENCE.search(message_text)
+    if match:
+        return match.group(1).strip()
+    for match in _ANY_FENCE.finditer(message_text):
+        body = match.group(1).strip()
+        if _looks_like_sql(body):
+            return body
+    return None
+
+
+def _looks_like_sql(value: str) -> bool:
+    normalized = _normalize_for_sql_detection(value)
+    if not normalized:
+        return False
+    padded = f" {normalized} "
+    if normalized.startswith(("select ", "with ")) and (" from " in padded or " join " in padded):
+        return True
+    if normalized.startswith(("alter table ", "create index ", "insert ", "update ", "delete ", "drop ")):
+        return True
+    score = sum(1 for keyword in _SQL_KEYWORDS if keyword in normalized)
+    return score >= 4 and (";" in normalized or "\n" in value)
+
+
+def _is_noop_schema_sql_recommendation(value: str) -> bool:
+    normalized = _normalize_for_sql_detection(value)
+    if not normalized:
+        return True
+
+    code_without_comments = _strip_sql_comments(value).strip()
+    normalized_code = _normalize_for_sql_detection(code_without_comments)
+    has_executable_schema_ddl = any(keyword in normalized_code for keyword in _SCHEMA_DDL_KEYWORDS)
+    if has_executable_schema_ddl:
+        return False
+
+    if not normalized_code:
+        return True
+
+    return any(hint in normalized for hint in _SCHEMA_NOOP_SQL_HINTS)
+
+
+def _strip_sql_comments(value: str) -> str:
+    without_block_comments = re.sub(r"/\*.*?\*/", "", value, flags=re.DOTALL)
+    return re.sub(r"--.*?$", "", without_block_comments, flags=re.MULTILINE)
+
+
+def _normalize_for_sql_detection(value: str) -> str:
+    without_accents = "".join(
+        c for c in unicodedata.normalize("NFKD", value.lower())
+        if not unicodedata.combining(c)
+    )
+    return re.sub(r"\s+", " ", without_accents).strip()
+
+
+def _is_sql_prefix_line(normalized: str) -> bool:
+    return normalized.rstrip(":") in _SQL_PREFIXES
+
+
+def _is_prefixed_sql_statement(normalized: str) -> bool:
+    for prefix in _SQL_PREFIXES:
+        marker = f"{prefix}:"
+        if normalized.startswith(marker):
+            return _looks_like_sql(normalized[len(marker):].strip())
+    return False
+
+
+def _cleanup_user_text(text: str) -> str:
+    cleaned = re.sub(r"[ \t]+", " ", text)
+    cleaned = re.sub(r"\n[ \t]+", "\n", cleaned)
+    cleaned = re.sub(r"\s+([.,;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"(?m)^\s*[:;,.]\s*$", "", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
+
+
+async def stream_agent_events(
+    agent: Any,
+    *,
+    short_name: str,
+    messages: list[tuple[str, str]],
+    initial_state: dict[str, Any] | None = None,
+    event_sink: Callable[[dict], None] | None = None,
+    required_tool_names: set[str] | None = None,
+    freshness_reason: str | None = None,
+) -> AsyncIterator[str]:
+    """
+    Yield SSE-formatted strings as the LangGraph agent emits events.
+
+    `agent` must be a compiled LangGraph runnable (e.g. produced by
+    ``create_react_agent``). We use ``astream_events(version="v2")`` to capture
+    LLM tokens, tool starts, tool ends, and the final message.
+    """
+    started = time.monotonic()
+    yield _emit({"agent": short_name, "type": "start"}, event_sink)
+
+    last_tool_args: dict[str, Any] | None = None
+    last_sql_result: dict | None = None
+    last_chart_block: str | None = None
+    final_text_parts: list[str] = []
+    final_state_text = ""
+    required_tools = set(required_tool_names or [])
+    called_tools: set[str] = set()
+    held_token_events: list[dict[str, Any]] = []
+
+    def requirement_met() -> bool:
+        return not required_tools or required_tools.issubset(called_tools)
+
+    try:
+        graph_input = {"messages": messages}
+        if initial_state:
+            graph_input.update(initial_state)
+        async for event in agent.astream_events(
+            graph_input,
+            version="v2",
+        ):
+            kind = event.get("event")
+            name = event.get("name", "")
+
+            if kind == "on_chat_model_stream":
+                # Planner is a supervisor graph with internal LLM calls for
+                # JSON planning, specialist dispatch, and final aggregation.
+                # Streaming every nested token can leak intermediate JSON or
+                # partial specialist narration into the chat. Use the graph's
+                # final state instead; regular ReAct agents keep token streaming.
+                if short_name == "planner":
+                    continue
+                chunk = event.get("data", {}).get("chunk")
+                token = getattr(chunk, "content", "") if chunk is not None else ""
+                if token:
+                    final_text_parts.append(token)
+                    token_event = {"agent": short_name, "type": "token", "content": token}
+                    if requirement_met():
+                        yield _emit(token_event, event_sink)
+                    else:
+                        held_token_events.append(token_event)
+
+            elif kind == "on_tool_start":
+                tool_input = event.get("data", {}).get("input", {}) or {}
+                last_tool_args = dict(tool_input) if isinstance(tool_input, dict) else {"input": tool_input}
+                called_tools.add(name)
+                yield _emit({
+                    "agent": short_name,
+                    "type": "tool_start",
+                    "name": name,
+                    "args": last_tool_args,
+                }, event_sink)
+                if requirement_met() and held_token_events:
+                    for token_event in held_token_events:
+                        yield _emit(token_event, event_sink)
+                    held_token_events = []
+
+            elif kind == "on_tool_end":
+                output = event.get("data", {}).get("output", "")
+                output_text = getattr(output, "content", output) if not isinstance(output, str) else output
+                yield _emit({
+                    "agent": short_name,
+                    "type": "tool_end",
+                    "name": name,
+                    "output_preview": _truncate(output_text, 800),
+                }, event_sink)
+                if name == "make_chart" and isinstance(output_text, str):
+                    last_chart_block = output_text
+                if name == "execute_sql":
+                    sql = (last_tool_args or {}).get("query")
+                    parsed = _parse_markdown_table(output_text if isinstance(output_text, str) else "")
+                    if parsed is not None:
+                        cols, rows = parsed
+                        last_sql_result = {
+                            "agent": short_name,
+                            "type": "result",
+                            "sql": sql,
+                            "columns": cols,
+                            "rows": rows,
+                            "row_count": len(rows),
+                            "truncated": False,
+                        }
+                        yield _emit(last_sql_result, event_sink)
+
+            elif kind == "on_chain_end":
+                output = event.get("data", {}).get("output")
+                extracted = _extract_final_message_from_output(output)
+                if extracted:
+                    final_state_text = extracted
+
+            # Allow the loop to flush to the client between events
+            await asyncio.sleep(0)
+
+        if required_tools and not requirement_met():
+            missing = ", ".join(sorted(required_tools - called_tools))
+            message = (
+                "Database freshness requires fresh tool use before answering, "
+                f"but the agent did not call: {missing}. "
+                "Retry the request so the answer can be regenerated from current data."
+            )
+            if freshness_reason:
+                message += f" Freshness reason: {freshness_reason}."
+            yield _emit({"agent": short_name, "type": "error", "message": message}, event_sink)
+            elapsed_ms = int((time.monotonic() - started) * 1000)
+            yield _emit({"agent": short_name, "type": "done", "elapsed_ms": elapsed_ms}, event_sink)
+            return
+
+        if held_token_events:
+            for token_event in held_token_events:
+                yield _emit(token_event, event_sink)
+
+        full_text = "".join(final_text_parts).strip() or final_state_text.strip()
+        if short_name == "analysis":
+            full_text = ensure_chart_artifact(full_text, last_chart_block)
+        if short_name == "schema":
+            full_text = strip_noop_schema_sql_artifacts(full_text)
+        else:
+            full_text = strip_sql_artifacts(full_text)
+        if full_text:
+            yield _emit({"agent": short_name, "type": "message", "content": full_text}, event_sink)
+
+        elapsed_ms = int((time.monotonic() - started) * 1000)
+        yield _emit({"agent": short_name, "type": "done", "elapsed_ms": elapsed_ms}, event_sink)
+
+    except Exception as exc:
+        logger.exception("agent stream failed")
+        yield _emit({
+            "agent": short_name,
+            "type": "error",
+            "message": friendly_llm_error(exc),
+        }, event_sink)
+
+
+def friendly_llm_error(exc: Exception) -> str:
+    raw = f"{type(exc).__name__}: {exc}"
+    lowered = raw.lower()
+    if any(marker in lowered for marker in _CONTEXT_LIMIT_MARKERS):
+        return (
+            "Model context limit exceeded. The prompt was too large, usually "
+            "because schema/history/tool output is too long. I now truncate "
+            "schema, SQL results, and chat history before model calls; retry "
+            "the request, or narrow it to specific tables if it still fails."
+        )
+    if any(marker in lowered for marker in _RATE_LIMIT_MARKERS):
+        return (
+            "Model rate/quota limit reached. This is provider-side capacity or "
+            "billing/rate limiting, not a SQL error. Wait briefly, switch model, "
+            "or check the API quota."
+        )
+    return raw
+
+
+def _parse_markdown_table(md: str) -> tuple[list[str], list[dict[str, Any]]] | None:
+    """
+    Convert the markdown table produced by ``QueryResult.to_markdown`` back
+    into ``(columns, rows)``. Returns ``None`` if the output is not a table.
+    """
+    if not md or "|" not in md:
+        return None
+    lines = [ln.strip() for ln in md.strip().splitlines() if ln.strip()]
+    if len(lines) < 2:
+        return None
+    header = lines[0]
+    sep = lines[1]
+    if not (header.startswith("|") and sep.startswith("|") and "---" in sep):
+        return None
+
+    columns = [c.strip() for c in header.strip("|").split("|")]
+    rows: list[dict[str, Any]] = []
+    for line in lines[2:]:
+        if not line.startswith("|") or "_Result truncated" in line:
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) != len(columns):
+            continue
+        rows.append({col: cells[i] for i, col in enumerate(columns)})
+    return columns, rows
+
+
+def _extract_final_message_from_output(output: Any) -> str:
+    """Best-effort extraction for non-streaming StateGraph nodes.
+
+    Custom graphs such as planner_agent may use synchronous LLM calls inside
+    nodes, so there are no token stream events. The compiled graph still emits
+    a final state on chain end; extract the last assistant message from it.
+    """
+    if not output:
+        return ""
+    if isinstance(output, dict):
+        messages = output.get("messages")
+        if isinstance(messages, list) and messages:
+            for message in reversed(messages):
+                content = getattr(message, "content", None)
+                if isinstance(content, str) and content.strip():
+                    return content.strip()
+                if isinstance(message, dict):
+                    content = message.get("content")
+                    if isinstance(content, str) and content.strip():
+                        return content.strip()
+    return ""
+
+
+__all__ = [
+    "sse_event",
+    "stream_agent_events",
+    "AGENT_FOR_INTENT",
+    "Intent",
+    "classify_intent",
+    "friendly_llm_error",
+    "_agent_short",
+    "ensure_chart_artifact",
+    "strip_sql_artifacts",
+    "strip_noop_schema_sql_artifacts",
+]

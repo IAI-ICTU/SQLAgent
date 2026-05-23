@@ -1,0 +1,905 @@
+{
+  "common": {
+    "appName": "SQL Agents",
+    "tagline": "Multi-Agent NL→SQL",
+    "loading": "Đang tải...",
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "delete": "Xoá",
+    "edit": "Sửa",
+    "close": "Đóng",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "processing": "Đang xử lý...",
+    "stop": "Dừng",
+    "send": "Gửi",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép!",
+    "ok": "OK",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "test": "Kiểm tra",
+    "create": "Tạo",
+    "unknownError": "lỗi không xác định",
+    "none": "Không có",
+    "notAvailable": "N/A",
+    "yes": "có",
+    "no": "không",
+    "on": "Bật",
+    "off": "Tắt"
+  },
+  "auth": {
+    "loginTitle": "SQL AGENTS",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "signIn": "Đăng nhập",
+    "signingIn": "Đang đăng nhập...",
+    "orContinueWith": "hoặc tiếp tục với",
+    "newHere": "Bạn mới dùng?",
+    "createAccount": "Tạo tài khoản",
+    "createAccountTitle": "Tạo tài khoản",
+    "creatingAccount": "Đang tạo...",
+    "alreadyHaveAccount": "Đã có tài khoản?",
+    "nameOptional": "Tên (không bắt buộc)",
+    "confirmPassword": "Nhập lại mật khẩu",
+    "passwordMinPlaceholder": "Mật khẩu (tối thiểu 8 ký tự)",
+    "passwordsDontMatch": "Mật khẩu nhập lại không khớp",
+    "passwordMinError": "Mật khẩu phải có ít nhất 8 ký tự",
+    "passwordMaxError": "Mật khẩu quá dài. Vui lòng dùng tối đa 72 byte.",
+    "emailAlreadyRegistered": "Email này đã được đăng ký. Vui lòng đăng nhập.",
+    "invalidEmail": "Vui lòng nhập email hợp lệ.",
+    "invalidPassword": "Vui lòng nhập mật khẩu hợp lệ.",
+    "invalidName": "Tên quá dài.",
+    "tooManyRegistrations": "Bạn đã thử đăng ký quá nhiều lần. Vui lòng chờ một chút rồi thử lại.",
+    "registrationFailed": "Đăng ký thất bại",
+    "continueWithGoogle": "Đăng nhập với Google",
+    "continueWithGithub": "Đăng nhập với GitHub",
+    "logout": "Đăng xuất",
+    "logoutAll": "Đăng xuất khỏi tất cả thiết bị",
+    "logoutAllConfirm": "Đăng xuất khỏi tất cả phiên đăng nhập trên mọi thiết bị?",
+    "loggingIn": "Đang đăng nhập...",
+    "loginSuccess": "Đăng nhập thành công, đang chuyển hướng...",
+    "loginError": "Đăng nhập thất bại"
+  },
+  "home": {
+    "kicker": "Đang nghiên cứu · Routing-based agents",
+    "heroTitle1": "Hỏi bằng",
+    "heroTitleVi": "tiếng Việt",
+    "heroTitle2": ", nhận dữ liệu bằng",
+    "heroTitleSQL": "SQL",
+    "heroDescription": "Hệ thống đa tác tử (multi-agent) chuyển câu hỏi đời thường thành truy vấn SQL, chạy trên CSDL của bạn và giải thích kết quả — không cần biết cú pháp.",
+    "ctaStart": "Bắt đầu ngay",
+    "ctaWorkspace": "Vào Workspace",
+    "ctaPickDb": "Chọn Database",
+    "ctaSeeFeatures": "Xem tính năng",
+    "loginHint": "Đăng nhập với Google hoặc GitHub · Miễn phí cho nghiên cứu",
+    "demoLabel": "Workspace · live preview",
+    "demoUserMsg": "Top 5 sản phẩm bán chạy nhất quý 1 năm nay?",
+    "demoOrchMsg": "Định tuyến đến SQL Agent — cần truy vấn dữ liệu.",
+    "demoAnalysisMsg": "3/5 mặt hàng dẫn đầu thuộc nhóm phụ kiện — tăng 38% so với cùng kỳ.",
+    "featuresKicker": "Tính năng",
+    "featuresTitle": "Mỗi agent một việc, hợp lực một câu trả lời",
+    "stepsKicker": "Quy trình",
+    "stepsTitle": "Ba bước, từ câu hỏi đến insight",
+    "ctaCloseTitle": "Sẵn sàng nói chuyện với dữ liệu?",
+    "ctaCloseDescAuthed": "Tài khoản đã sẵn sàng. Mở workspace và bắt đầu truy vấn ngay.",
+    "ctaCloseDescGuest": "Đăng nhập trong 10 giây — không cần thẻ tín dụng, không cần cài đặt.",
+    "footerProject": "SQL Agents · Khoá luận tốt nghiệp",
+    "features": {
+      "orchestrator": {
+        "title": "Orchestrator",
+        "desc": "Phân loại câu hỏi và điều phối đến đúng agent — SQL, phân tích, gợi ý schema hay brainstorm."
+      },
+      "sql": {
+        "title": "SQL Agent",
+        "desc": "ReAct agent đọc schema, sinh truy vấn an toàn, thực thi trên Postgres / MySQL / SQLite."
+      },
+      "schema": {
+        "title": "Schema Advisor",
+        "desc": "Gợi ý cải thiện cấu trúc bảng, khoá ngoại, index dựa trên truy vấn thực tế."
+      },
+      "analysis": {
+        "title": "Analysis",
+        "desc": "Diễn giải kết quả bằng ngôn ngữ tự nhiên, chèn bảng & biểu đồ inline để dễ chia sẻ."
+      },
+      "brainstorm": {
+        "title": "Brainstorm",
+        "desc": "Đề xuất câu hỏi dữ liệu tiếp theo dựa trên schema và lịch sử hội thoại."
+      },
+      "multiDb": {
+        "title": "Multi-Database",
+        "desc": "Lưu nhiều kết nối, chuyển đổi nhanh; thông tin đăng nhập được mã hoá Fernet."
+      }
+    },
+    "steps": {
+      "1": {
+        "title": "Kết nối CSDL",
+        "desc": "Thêm chuỗi kết nối Postgres / MySQL / SQLite. Mật khẩu được mã hoá trước khi lưu."
+      },
+      "2": {
+        "title": "Đặt câu hỏi",
+        "desc": "Dùng tiếng Việt hoặc tiếng Anh. Orchestrator quyết định gọi agent nào."
+      },
+      "3": {
+        "title": "Nhận kết quả",
+        "desc": "Xem SQL, bảng dữ liệu và phần diễn giải — kèm đề xuất câu hỏi tiếp theo."
+      }
+    }
+  },
+  "databases": {
+    "title": "Database Connections",
+    "addConnection": "Thêm kết nối",
+    "openWorkspace": "Mở Workspace",
+    "useThis": "Dùng kết nối này",
+    "active": "Đang dùng",
+    "deleteConfirm": "Xoá kết nối \"{{name}}\"?",
+    "loading": "Đang tải...",
+    "empty": {
+      "title": "Chưa có kết nối nào",
+      "desc": "Thêm CSDL đầu tiên để bắt đầu trò chuyện với dữ liệu."
+    }
+  },
+  "userMenu": {
+    "switchDatabase": "Đổi Database",
+    "adminSchema": "Schema nội bộ",
+    "adminUsers": "Quản lý người dùng",
+    "help": "Hướng dẫn",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất"
+  },
+  "help": {
+    "title": "Hướng dẫn sử dụng",
+    "home": "Trang chủ",
+    "needHelp": "Cần trợ giúp?",
+    "topicsLabel": "Chủ đề"
+  },
+  "admin": {
+    "landing": {
+      "title": "Quản trị hệ thống",
+      "schemaDesc": "Xem và kiểm tra các bảng nội bộ của ứng dụng, cột, khóa ngoại và quan hệ trên canvas ERD trực quan.",
+      "usersDesc": "Tìm kiếm, lọc và quản lý tài khoản người dùng — phân quyền, đặt lại mật khẩu hoặc vô hiệu hóa tài khoản.",
+      "footerNote": "Công cụ quản trị chỉ hiển thị cho người dùng có vai trò admin."
+    },
+    "schema": {
+      "title": "Schema nội bộ",
+      "refresh": "Làm mới",
+      "schema": "Schema",
+      "tables": "Bảng",
+      "rows": "Dòng",
+      "primaryKeys": "Khóa chính",
+      "internal": "Nội bộ",
+      "inventory": "Danh mục",
+      "searchPlaceholder": "Tìm bảng, cột, khóa",
+      "allTables": "Tất cả bảng",
+      "internalBadge": "nội bộ",
+      "noTable": "Chưa chọn bảng",
+      "noInternalTables": "Không tìm thấy bảng nội bộ trong schema này.",
+      "noMatches": "Không có bảng nội bộ phù hợp",
+      "columns": "Cột",
+      "foreignKeys": "Khóa ngoại",
+      "incoming": "Vào",
+      "outgoing": "Ra",
+      "noForeignKeys": "Không có khóa ngoại",
+      "domains": {
+        "identity": "Danh tính & tenant",
+        "connections": "Kết nối",
+        "conversations": "Nhật ký hội thoại",
+        "knowledge": "Knowledge & dashboard",
+        "memory": "Bộ nhớ",
+        "audit": "Audit & retention",
+        "other": "Khác"
+      },
+      "col": {
+        "name": "Tên",
+        "type": "Kiểu",
+        "nullable": "Cho phép null",
+        "key": "Khóa",
+        "column": "Cột",
+        "references": "Tham chiếu"
+      }
+    },
+    "users": {
+      "title": "Quản lý người dùng",
+      "search": "Tìm kiếm",
+      "role": "Vai trò",
+      "status": "Trạng thái",
+      "any": "Tất cả",
+      "apply": "Áp dụng",
+      "empty": "Không tìm thấy người dùng",
+      "you": "bạn",
+      "statusActive": "Đang hoạt động",
+      "statusInactive": "Đã vô hiệu",
+      "pagination": "Trang {{page}} / {{totalPages}} - {{total}} người dùng",
+      "prev": "Trước",
+      "next": "Sau",
+      "col": {
+        "email": "Email",
+        "name": "Tên",
+        "role": "Vai trò",
+        "status": "Trạng thái",
+        "lastSeen": "Lần cuối hoạt động",
+        "actions": "Thao tác"
+      },
+      "action": {
+        "view": "Xem",
+        "promote": "Đặt admin",
+        "demote": "Hạ quyền",
+        "deactivate": "Vô hiệu",
+        "reactivate": "Kích hoạt",
+        "forceLogout": "Đăng xuất hết",
+        "resetPassword": "Đặt lại mật khẩu",
+        "delete": "Xoá"
+      },
+      "confirm": {
+        "deactivate": "Vô hiệu hoá {{email}}? Người dùng sẽ bị đăng xuất và không thể đăng nhập.",
+        "forceLogout": "Đăng xuất {{email}} khỏi tất cả phiên?",
+        "resetPassword": "Nhập mật khẩu tạm cho {{email}}.",
+        "delete": "Xoá {{email}}? Thao tác này không thể hoàn tác.",
+        "promote": "Cấp quyền ADMIN cho {{email}}? Người dùng này sẽ có toàn quyền quản trị hệ thống, bao gồm quản lý người dùng khác.",
+        "demote": "Thu hồi quyền admin của {{email}}? Người dùng sẽ trở về quyền user thường.",
+        "promoteTitle": "Xác nhận cấp quyền ADMIN",
+        "promoteWarning": "Bạn sắp cấp quyền ADMIN cho người dùng này. Họ sẽ có toàn quyền quản trị hệ thống, bao gồm quản lý người dùng khác.",
+        "promotePrompt": "Nhập email của người dùng để xác nhận:",
+        "promoteMismatch": "Email không khớp.",
+        "promoteAction": "Cấp quyền ADMIN"
+      },
+      "detail": {
+        "title": "Chi tiết người dùng",
+        "hasPassword": "Có mật khẩu",
+        "oauth": "OAuth",
+        "activeSessions": "Phiên đang hoạt động",
+        "connections": "Kết nối",
+        "created": "Ngày tạo",
+        "deactivated": "Ngày vô hiệu"
+      }
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "back": "Quay lại",
+    "subtitle": "Tùy chọn cá nhân, quyền truy cập model provider và kiểm soát tài khoản.",
+    "nav": {
+      "title": "Nhóm cài đặt",
+      "display": "Ngôn ngữ và giao diện",
+      "models": "Chế độ, key, catalog",
+      "account": "Hồ sơ và phiên"
+    },
+    "sections": {
+      "display": "Giao diện",
+      "models": "Model Providers",
+      "account": "Tài khoản"
+    },
+    "display": {
+      "sectionDesc": "Điều chỉnh cách hiển thị để phù hợp môi trường làm việc.",
+      "language": "Ngôn ngữ",
+      "languageDesc": "Ngôn ngữ hiển thị toàn ứng dụng.",
+      "theme": "Giao diện",
+      "themeDesc": "Chọn bảng màu hiển thị cho toàn ứng dụng.",
+      "themes": {
+        "default": "Mặc định",
+        "light": "Sáng",
+        "dark": "Tối"
+      },
+      "hexGrid": "Hiệu ứng hex grid",
+      "hexGridDesc": "Bật/tắt lớp lưới trang trí trên nền ứng dụng.",
+      "on": "Bật",
+      "off": "Tắt"
+    },
+    "account": {
+      "sectionDesc": "Kiểm tra danh tính và các thao tác phiên đăng nhập.",
+      "profile": "Hồ sơ",
+      "name": "Tên",
+      "email": "Email",
+      "memberSince": "Thành viên từ",
+      "linkedAccounts": "Tài khoản liên kết",
+      "noLinked": "Chưa có tài khoản nào được liên kết.",
+      "dangerZone": "Vùng nguy hiểm",
+      "logoutAllDesc": "Huỷ tất cả phiên đăng nhập trên mọi thiết bị (bao gồm cả thiết bị này)."
+    },
+    "models": {
+      "sectionDesc": "Chọn một chế độ provider, sau đó bật những model được phép xuất hiện trong Workspace Tweaks.",
+      "providerMode": "Chế độ provider",
+      "directMode": "Provider trực tiếp",
+      "directModeDesc": "Dùng trực tiếp key OpenAI, Anthropic Claude và Google Gemini.",
+      "openrouterModeDesc": "Dùng một key OpenRouter và chỉ dùng model ID của OpenRouter.",
+      "directActive": "Đang dùng provider trực tiếp",
+      "openrouterActive": "OpenRouter độc quyền",
+      "openrouterExclusive": "OpenRouter mode là độc quyền: key OpenAI, Claude và Gemini trực tiếp bị tắt khi chạy.",
+      "directExclusive": "Direct mode dùng key OpenAI, Claude và Gemini; model OpenRouter bị tắt.",
+      "providerKeys": "API key của provider",
+      "configured": "đã cấu hình",
+      "disabledInMode": "Bị tắt trong chế độ hiện tại",
+      "disabledInput": "đã tắt trong chế độ hiện tại",
+      "keySaved": "Đã lưu provider key.",
+      "keyDeleted": "Đã xoá provider key.",
+      "test": "Kiểm tra",
+      "testOk": "Kiểm tra provider thành công.",
+      "testFailed": "Kiểm tra provider thất bại: {{error}}",
+      "modeSaved": "Đã cập nhật chế độ provider.",
+      "catalog": "Model Catalog",
+      "catalogDesc": "Model được bật sẽ xuất hiện trong Workspace Tweaks. Model khuyến nghị vẫn có thể xuất hiện dù đang tắt.",
+      "catalogSaved": "Đã cập nhật model catalog.",
+      "enabled": "đang bật",
+      "searchModels": "Tìm model hoặc provider...",
+      "defaults": "Mặc định",
+      "enableAll": "Bật tất cả",
+      "active": "Đang dùng",
+      "noMatches": "Không có model nào khớp với tìm kiếm."
+    }
+  },
+  "workspace": {
+    "loading": "Đang tải workspace...",
+    "footerLabel": "Workspace",
+    "tweaks": "Tinh chỉnh",
+    "tweaksTitle": "Tweaks",
+    "schemaSidebar": "Schema trong Data Model",
+    "resultsPanel": "Bảng kết quả",
+    "historySidebar": "Sidebar lịch sử",
+    "memory": "Bộ nhớ",
+    "newThread": "Cuộc hội thoại mới",
+    "agentMode": "Chọn agent",
+    "agentModels": "Model cho agent",
+    "jumpToScreen": "Chuyển màn hình",
+    "recommend": "khuyến nghị",
+    "nav": {
+      "agents": "Agents",
+      "importTables": "Tables",
+      "orchestrator": "Orchestrator",
+      "sql": "SQL Agent",
+      "datamodel": "Data Model",
+      "analysis": "Phân tích",
+      "schema": "Schema",
+      "brainstorm": "Brainstorm",
+      "planner": "Planner",
+      "knowledge": "Tri thức",
+      "dashboard": "Dashboard"
+    },
+    "header": {
+      "goToWorkspace": "Về workspace"
+    }
+  },
+  "importTables": {
+    "title": "Bảng trong Workspace",
+    "configured": "Đã cấu hình",
+    "defaultScope": "Toàn bộ schema",
+    "schema": "Schema",
+    "selectedSummary": "{{selected}} / {{total}} bảng",
+    "searchPlaceholder": "Tìm bảng hoặc cột...",
+    "refresh": "Làm mới",
+    "selectAll": "Chọn tất cả",
+    "clearSelection": "Bỏ chọn",
+    "save": "Lưu import",
+    "saving": "Đang lưu",
+    "unsaved": "Chưa lưu",
+    "loading": "Đang tải danh sách bảng...",
+    "defaultHint": "Chưa có cấu hình import riêng, workspace đang dùng toàn bộ bảng khả dụng.",
+    "configuredHint": "Agent, Data Model và preview chỉ thấy các bảng đã được import.",
+    "loadError": "Không tải được danh sách bảng",
+    "saveError": "Không lưu được danh sách bảng",
+    "table": "Bảng",
+    "columns": "Cột",
+    "rows": "Dòng",
+    "primaryKeys": "PK",
+    "foreignKeys": "FK",
+    "status": "Trạng thái",
+    "imported": "Đã import",
+    "notImported": "Ẩn",
+    "noTables": "Không có bảng nào trong schema này.",
+    "noMatches": "Không có bảng nào khớp bộ lọc."
+  },
+  "knowledge": {
+    "title": "Tri thức",
+    "subtitle": "Hướng dẫn và ví dụ Câu hỏi/SQL bổ sung vào prompt của agent",
+    "tabs": {
+      "instructions": "Hướng dẫn",
+      "sqlPairs": "Cặp Câu hỏi / SQL"
+    },
+    "actions": {
+      "add": "Thêm",
+      "clearSelection": "Bỏ chọn",
+      "deleteSelected": "Xoá đã chọn",
+      "clearFilters": "Xoá bộ lọc"
+    },
+    "confirmDelete": "Xoá mục tri thức này?",
+    "instructions": {
+      "heading": "Hướng dẫn tuỳ chỉnh",
+      "help": "Các chỉ dẫn tự do giúp agent biết phải sinh SQL và trả lời câu hỏi theo cách bạn muốn.",
+      "empty": "Chưa có hướng dẫn nào. Thêm một mục để cung cấp định hướng lâu dài cho agent.",
+      "default": "Mặc định",
+      "scoped_one": "Áp dụng khi câu hỏi chứa 1 từ khoá",
+      "scoped_other": "Áp dụng khi câu hỏi chứa {{count}} từ khoá",
+      "scoped": "Áp dụng khi câu hỏi chứa {{count}} từ khoá",
+      "fieldText": "Nội dung hướng dẫn",
+      "textPlaceholder": "VD: Luôn quy đổi doanh thu sang nghìn USD và làm tròn 2 chữ số thập phân.",
+      "applyAlways": "Áp dụng cho mọi câu hỏi",
+      "applyAlwaysHelp": "Hướng dẫn mặc định sẽ được chèn vào prompt của agent ở mọi truy vấn.",
+      "fieldKeywords": "Từ khoá kích hoạt (mỗi dòng một từ)",
+      "keywordsPlaceholder": "doanh thu\nhoàn tiền\nchurn",
+      "keywordsHelp": "Khi câu hỏi của người dùng chứa bất kỳ từ khoá nào, hướng dẫn này sẽ được áp dụng. Để trống nếu muốn dùng làm hướng dẫn mặc định."
+    },
+    "sqlPairs": {
+      "heading": "Cặp Câu hỏi / SQL",
+      "help": "Các ví dụ cụ thể giúp agent biết bạn mong muốn câu trả lời SQL như thế nào.",
+      "empty": "Chưa có ví dụ nào. Thêm cặp Q/SQL để dạy agent quy ước của bạn.",
+      "questionLabel": "Câu hỏi",
+      "sqlLabel": "SQL",
+      "questionPlaceholder": "Top 5 sản phẩm bán chạy nhất quý 1 năm nay?",
+      "sqlPlaceholder": "SELECT product_id, SUM(quantity) AS sold\nFROM orders\nWHERE order_date BETWEEN '2026-01-01' AND '2026-03-31'\nGROUP BY product_id\nORDER BY sold DESC\nLIMIT 5;",
+      "sqlOptionalHelp": "Có thể bỏ trống SQL — lưu câu hỏi trước, bổ sung SQL sau.",
+      "draftLabel": "Bản nháp",
+      "noSqlYet": "(chưa có SQL — lưu từ Brainstorm dưới dạng bản nháp)",
+      "selectAll": "Chọn tất cả",
+      "selectOne": "Chọn pair",
+      "selectedCount_one": "Đã chọn {{count}} mục",
+      "selectedCount_other": "Đã chọn {{count}} mục",
+      "confirmDeleteSelected_one": "Xoá {{count}} cặp Câu hỏi/SQL đã chọn?",
+      "confirmDeleteSelected_other": "Xoá {{count}} cặp Câu hỏi/SQL đã chọn?",
+      "filters": {
+        "searchPlaceholder": "Tìm trong câu hỏi hoặc SQL...",
+        "status": "Trạng thái",
+        "allStatuses": "Tất cả",
+        "draftOnly": "Bản nháp",
+        "completeOnly": "Hoàn chỉnh",
+        "created": "Ngày tạo",
+        "allTime": "Mọi thời gian",
+        "today": "Hôm nay",
+        "last7Days": "7 ngày qua",
+        "last30Days": "30 ngày qua",
+        "sort": "Sắp xếp",
+        "updatedNewest": "Mới cập nhật",
+        "createdNewest": "Mới tạo",
+        "questionAsc": "Câu hỏi A-Z",
+        "resultCount": "Hiện {{count}} / {{total}}",
+        "empty": "Không có cặp Câu hỏi/SQL nào khớp bộ lọc hiện tại."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "tileCount_one": "{{count}} tile",
+    "tileCount_other": "{{count}} tile",
+    "autoRefresh": "Tự động làm mới",
+    "seconds": "giây",
+    "refreshAll": "Làm mới tất cả",
+    "refresh": "Làm mới",
+    "moveUp": "Chuyển lên",
+    "moveDown": "Chuyển xuống",
+    "loadingData": "Đang chạy truy vấn...",
+    "noData": "(truy vấn không có dữ liệu)",
+    "lastUpdated": "Cập nhật {{time}}",
+    "confirmDelete": "Xoá tile này khỏi Dashboard?",
+    "empty": {
+      "title": "Chưa có tile nào",
+      "desc": "Mở Chat, đặt câu hỏi dữ liệu, rồi bấm icon Pin cạnh SQL trong câu trả lời của agent. Truy vấn được pin sẽ hiện ở đây dưới dạng tile sống."
+    },
+    "tile": {
+      "types": {
+        "table": "Bảng",
+        "bar": "Biểu đồ cột",
+        "number": "KPI"
+      }
+    },
+    "editor": {
+      "title": "Tiêu đề",
+      "type": "Loại tile",
+      "valueField": "Cột giá trị",
+      "xField": "Trục X (nhãn)",
+      "yField": "Trục Y (giá trị)"
+    }
+  },
+  "chat": {
+    "suggestions": {
+      "totalRowsByTable": "Tổng số dòng trong từng bảng?",
+      "latestRecords": "Liệt kê 5 bản ghi gần nhất.",
+      "schemaTableCount": "Có bao nhiêu bảng trong schema public?",
+      "autoInsight": "Tìm một insight hữu ích trong database này.",
+      "autoSql": "Bảng nào có hoạt động gần đây nhất?",
+      "autoSchema": "Rà soát schema để tìm join rủi ro hoặc index còn thiếu.",
+      "sqlCountByGroup": "Đếm bản ghi active theo nhóm phù hợp nhất.",
+      "sqlLatestRecords": "Hiển thị 10 bản ghi mới nhất với các cột dễ đọc.",
+      "sqlTopMetric": "Xếp hạng top 5 mục theo chỉ số số quan trọng nhất.",
+      "analysisTrend": "Tóm tắt xu hướng chính và giải thích điều gì đã thay đổi.",
+      "analysisOutliers": "Tìm outlier gần đây và giải thích vì sao nổi bật.",
+      "analysisDrivers": "Nhóm nào tạo ra khác biệt lớn nhất?",
+      "schemaIndexes": "Foreign key hoặc filter nào cần thêm index?",
+      "schemaKeys": "Bảng nào thiếu primary key hoặc quan hệ rõ ràng?",
+      "schemaNaming": "Chỉ ra vấn đề đặt tên hoặc chuẩn hoá.",
+      "plannerDecompose": "Lập kế hoạch nhiều bước để tìm insight quan trọng nhất.",
+      "plannerMixed": "Vừa truy vấn dữ liệu vừa phân tích nguyên nhân thay đổi.",
+      "plannerCompareExplain": "So sánh hai giai đoạn rồi giải thích driver chính."
+    },
+    "cancelledByUser": "Đã dừng bởi người dùng.",
+    "empty": {
+      "title": "Bắt đầu phiên",
+      "description": "Đặt câu hỏi bằng ngôn ngữ tự nhiên. Orchestrator sẽ chọn agent phù hợp."
+    },
+    "emptyByAgent": {
+      "orchestrator": {
+        "title": "Hỏi tự nhiên",
+        "description": "Dùng Auto khi tác vụ có thể cần định tuyến giữa SQL, phân tích, review schema hoặc brainstorm."
+      },
+      "sql": {
+        "title": "Hỏi dữ liệu",
+        "description": "Nêu metric, bộ lọc, cách nhóm hoặc tên bảng. SQL Agent sẽ chạy truy vấn chỉ đọc và hiển thị kết quả."
+      },
+      "analysis": {
+        "title": "Hỏi diễn giải",
+        "description": "Hỏi về xu hướng, outlier, so sánh hoặc nguyên nhân. Nêu khoảng thời gian hoặc metric nếu bạn biết."
+      },
+      "schema": {
+        "title": "Hỏi review schema",
+        "description": "Hỏi về key, index, join, đặt tên hoặc chuẩn hoá. DDL gợi ý sẽ không tự động được thực thi."
+      },
+      "planner": {
+        "title": "Plan mode",
+        "description": "Dùng Planner cho câu hỏi compound nhiều bước: chia task, gọi SQL/Analysis specialist, rồi tổng hợp một câu trả lời."
+      }
+    },
+    "route": "route",
+    "guarded": "guarded",
+    "dbFreshness": {
+      "changed": "DB đổi",
+      "baseline": "DB mới",
+      "unchanged": "DB ổn",
+      "unknown": "DB chưa rõ"
+    },
+    "dbFreshnessHint": {
+      "changed": "Database đã thay đổi so với lượt trước. Agent phải gọi tool để lấy dữ liệu/schema mới trước khi trả lời.",
+      "baseline": "Đây là fingerprint đầu tiên của database trong conversation này. Agent phải gọi tool để thiết lập dữ liệu hiện tại.",
+      "unchanged": "Database chưa đổi so với lượt trước. Agent có thể dùng context cũ cho follow-up trực tiếp.",
+      "unknown": "Không xác định được trạng thái database. Agent sẽ bị buộc gọi tool để tránh dùng dữ liệu cũ.",
+      "tables": "{{count}} bảng",
+      "rows": "ước tính {{count}} dòng"
+    },
+    "toolCalls_one": "{{count}} lượt gọi tool",
+    "toolCalls_other": "{{count}} lượt gọi tool",
+    "agentProcessing": "{{agent}} đang xử lý...",
+    "viewResults_one": "Xem kết quả ({{count}} dòng)",
+    "viewResults_other": "Xem kết quả ({{count}} dòng)",
+    "copySql": "Sao chép SQL",
+    "inputPlaceholder": "Đặt câu hỏi bằng tiếng tự nhiên... (Enter để gửi)",
+    "avatar": {
+      "user": "Tin nhắn người dùng",
+      "notice": "Thông báo",
+      "agent": "Phản hồi agent"
+    },
+    "copyContent": "Sao chép nội dung",
+    "saveQA": "Lưu Q+SQL",
+    "saveQATooltip": "Lưu cặp câu hỏi và SQL này vào Tri thức",
+    "savedToKnowledge": "Đã lưu",
+    "saveQAError": "Lưu thất bại",
+    "pinToDashboard": "Pin",
+    "pinToDashboardTooltip": "Pin truy vấn này vào Dashboard",
+    "pinned": "Đã pin",
+    "pinModal": {
+      "title": "Pin vào Dashboard",
+      "tileTitle": "Tiêu đề tile",
+      "tileType": "Loại tile",
+      "confirm": "Pin"
+    },
+    "processingSuggestions": "Đang xử lý gợi ý...",
+    "scopeNotice": {
+      "title": "Ngoài phạm vi"
+    },
+    "chooseAgent": "Chọn agent",
+    "clearDraft": "Xoá nháp",
+    "reusePrompt": "Dùng lại",
+    "jumpToLatest": "Nhảy tới mới nhất",
+    "phase": {
+      "routing": "Đang route",
+      "thinking": "Đang nghĩ",
+      "using_tool": "Đang gọi tool",
+      "showing_result": "Đang hiện kết quả",
+      "awaiting_approval": "Chờ duyệt plan",
+      "done": "Hoàn tất",
+      "error": "Lỗi",
+      "cancelled": "Đã dừng"
+    },
+    "status": {
+      "tool": "tool: {{tool}}",
+      "elapsed": "đã chạy {{elapsed}}"
+    },
+    "routing": {
+      "scopeGuardrail": "guardrail phạm vi",
+      "directAgent": "Chế độ trực tiếp {{agent}}",
+      "autoRoute": "Routing tự động",
+      "completed": "hoàn tất",
+      "streamError": "lỗi stream"
+    }
+  },
+  "history": {
+    "title": "Lịch sử hội thoại",
+    "newConversation": "Cuộc hội thoại mới",
+    "searchPlaceholder": "Tìm theo tiêu đề...",
+    "empty": "Chưa có cuộc hội thoại nào",
+    "rename": "Đổi tên",
+    "delete": "Xoá",
+    "renamePrompt": "Tên mới cho cuộc hội thoại:",
+    "deleteConfirm": "Xoá cuộc hội thoại \"{{title}}\"?",
+    "collapse": "Thu gọn lịch sử hội thoại",
+    "expand": "Mở lịch sử hội thoại",
+    "rail": "Lịch sử",
+    "justNow": "Vừa xong",
+    "minutesAgo_one": "{{count}} phút trước",
+    "minutesAgo_other": "{{count}} phút trước",
+    "hoursAgo_one": "{{count}} giờ trước",
+    "hoursAgo_other": "{{count}} giờ trước",
+    "daysAgo_one": "{{count}} ngày trước",
+    "daysAgo_other": "{{count}} ngày trước",
+    "turnCount_one": "{{count}} lượt",
+    "turnCount_other": "{{count}} lượt",
+    "loadError": "Không tải được cuộc hội thoại",
+    "renameError": "Không đổi tên được cuộc hội thoại",
+    "deleteError": "Không xoá được cuộc hội thoại"
+  },
+  "orchestrator": {
+    "agents": {
+      "orchestrator": {
+        "label": "ORCHESTRATOR",
+        "desc": "Small-talk · Định tuyến · Điều phối"
+      },
+      "sql": {
+        "label": "SQL AGENT",
+        "desc": "NL→SQL · Thực thi · Thử lại"
+      },
+      "analysis": {
+        "label": "ANALYSIS AGENT",
+        "desc": "Diễn giải · Xu hướng · So sánh"
+      },
+      "schema": {
+        "label": "SCHEMA AGENT",
+        "desc": "Thiết kế · Index · Chuẩn hóa"
+      },
+      "brainstorm": {
+        "label": "BRAINSTORM AGENT",
+        "desc": "Gợi ý · Khám phá · Follow-up"
+      },
+      "planner": {
+        "label": "PLANNER AGENT",
+        "desc": "Plan · Dispatch · Tổng hợp"
+      }
+    },
+    "routingDetails": "Chi tiết Routing",
+    "fields": {
+      "question": "Câu hỏi",
+      "intent": "Intent",
+      "agent": "Agent",
+      "method": "Phương thức",
+      "reason": "Lý do"
+    },
+    "metrics": {
+      "confidence": "Confidence",
+      "latency": "Latency"
+    },
+    "latency": {
+      "fast": "Rất nhanh",
+      "normal": "Bình thường",
+      "slow": "Hơi chậm",
+      "verySlow": "Chậm"
+    },
+    "node": {
+      "intentClassification": "Phân loại intent",
+      "rulesFallback": "Rule → fallback LLM"
+    },
+    "classifying": "Đang phân loại...",
+    "calls_one": "lượt gọi",
+    "calls_other": "lượt gọi",
+    "sharedTools": "Tool dùng chung:",
+    "routePlaceholder": "Thử nhập câu hỏi - gọi /api/route để xem Orchestrator chọn agent nào...",
+    "route": "Route",
+    "routing": "Đang route...",
+    "routingLog_one": "Routing Log - {{count}} request",
+    "routingLog_other": "Routing Log - {{count}} request",
+    "avg": "TB",
+    "successRate": "Thành công",
+    "table": {
+      "input": "Input",
+      "intent": "Intent",
+      "agent": "Agent",
+      "latency": "Latency",
+      "status": "Status"
+    },
+    "emptyLog": "Chưa có request. Gửi câu hỏi ở SQL Agent hoặc thử route ở ô phía trên."
+  },
+  "charts": {
+    "caption": "Biểu đồ",
+    "loading": "Đang dựng biểu đồ...",
+    "invalidSpec": "đặc tả biểu đồ không hợp lệ",
+    "currencyVnd": "{{value}} ₫",
+    "currencyVndB": "{{value}} tỷ"
+  },
+  "analysis": {
+    "title": "Analysis Agent",
+    "empty": {
+      "prefix": "Hỏi về",
+      "trends": "xu hướng",
+      "compare": "so sánh",
+      "causes": "nguyên nhân",
+      "suffix": "Agent sẽ tự chạy SQL và diễn giải kết quả."
+    },
+    "queriesExecuted_one": "{{count}} truy vấn đã chạy",
+    "queriesExecuted_other": "{{count}} truy vấn đã chạy",
+    "processing": "Analysis Agent đang xử lý...",
+    "inputPlaceholder": "Hỏi về xu hướng, so sánh, nguyên nhân...",
+    "analyze": "Phân tích",
+    "suggestions": {
+      "monthlyTrend": "Xu hướng theo tháng?",
+      "groupComparison": "So sánh giữa các nhóm?",
+      "recentOutliers": "Top outliers gần đây?"
+    }
+  },
+  "brainstorm": {
+    "categories": {
+      "trend": "Xu hướng & Thời gian",
+      "compare": "So sánh & Phân khúc",
+      "anomaly": "Bất thường & Rủi ro",
+      "opportunity": "Cơ hội & Tối ưu",
+      "fallback": "Chủ đề"
+    },
+    "defaultPrompt": "Hãy đề xuất câu hỏi follow-up dựa trên schema hiện tại. Trả JSON đúng định dạng.",
+    "sidebarTitle": "Gợi ý theo chủ đề",
+    "questionCount_one": "{{count}} câu hỏi",
+    "questionCount_other": "{{count}} câu hỏi",
+    "notGenerated": "Chưa tạo",
+    "savedCount_one": "Đã lưu ({{count}})",
+    "savedCount_other": "Đã lưu ({{count}})",
+    "title": "Brainstorm Agent",
+    "goal": "Mục tiêu: tạo follow-up dựa trên schema thực tế",
+    "hintPlaceholder": "(tuỳ chọn) gợi ý chủ đề...",
+    "generating": "Đang tạo...",
+    "regenerate": "+ Tạo lại",
+    "generate": "+ Tạo gợi ý",
+    "processing": "Brainstorm Agent đang gợi ý...",
+    "empty": {
+      "title": "Bắt đầu",
+      "prefix": "Bấm",
+      "suffix": "để Brainstorm Agent đọc schema và đề xuất câu hỏi."
+    },
+    "invalidJson": "Agent trả về dữ liệu không đúng JSON định dạng. Raw output:",
+    "saved": "Đã lưu",
+    "saveToKnowledge": "Lưu câu hỏi này vào Tri thức",
+    "savedToKnowledge": "Đã lưu vào Tri thức",
+    "askNow": "Hỏi ngay"
+  },
+  "planner": {
+    "inputPlaceholder": "Đặt câu hỏi nhiều bước cần plan, SQL và phân tích...",
+    "run": "Plan",
+    "modeToggleLabel": "Plan mode",
+    "approvalReady": "Tôi đã lập kế hoạch. Hãy duyệt plan trước khi chạy SQL/Analysis.",
+    "approvalFailed": "Planner chưa tạo được kế hoạch hợp lệ.",
+    "clarificationFallback": "Planner cần thêm ngữ cảnh trước khi lập kế hoạch.",
+    "clarificationTitle": "Cần thêm ngữ cảnh",
+    "clarificationRouteReason": "Planner cần thêm ngữ cảnh trước khi chạy SQL/Analysis",
+    "approvalRouteReason": "Plan preview chờ xác nhận từ người dùng",
+    "approvedRouteReason": "Người dùng đã duyệt plan",
+    "approvalTitle": "Kế hoạch sẽ chạy",
+    "hidePlan": "Ẩn",
+    "showPlan": "Hiện",
+    "waitingForApproval": "Chờ xác nhận",
+    "dependsOn": "Phụ thuộc step",
+    "approveAndRun": "Duyệt và chạy",
+    "rejectPlan": "Huỷ plan",
+    "rejected": "Plan đã bị huỷ. Chưa có SQL/Analysis nào được chạy."
+  },
+  "results": {
+    "empty": {
+      "title": "Chưa có kết quả",
+      "line1": "Đặt câu hỏi để SQL Agent",
+      "line2": "tạo và chạy truy vấn"
+    },
+    "tabs": {
+      "results_one": "Kết quả ({{count}})",
+      "results_other": "Kết quả ({{count}})",
+      "sql": "SQL",
+      "meta": "Meta"
+    },
+    "emptyResult": "(kết quả rỗng)",
+    "generatedSql": "SQL đã sinh",
+    "noSqlCaptured": "(chưa ghi nhận SQL)",
+    "meta": {
+      "agent": "Agent",
+      "time": "Thời gian",
+      "rows": "Số dòng",
+      "truncated": "Cắt bớt",
+      "model": "Model"
+    }
+  },
+  "schema": {
+    "title": "Schema - {{name}}",
+    "tableCountWithDb_one": "{{count}} bảng · {{db}}",
+    "tableCountWithDb_other": "{{count}} bảng · {{db}}",
+    "loading": "Đang tải schema...",
+    "connectionError": "Không kết nối được DB",
+    "empty": "(schema rỗng)",
+    "down": "Mất kết nối",
+    "connected": "Đã kết nối"
+  },
+  "schemaAdvisor": {
+    "title": "Schema Advisor",
+    "recommendedSql": "SQL khuyến nghị",
+    "empty": {
+      "prefix": "Hỏi về",
+      "tableDesign": "thiết kế bảng",
+      "indexes": "index",
+      "normalization": "chuẩn hóa",
+      "dataTypes": "kiểu dữ liệu"
+    },
+    "toolCalls_one": "{{count}} lượt gọi tool schema",
+    "toolCalls_other": "{{count}} lượt gọi tool schema",
+    "processing": "Schema Advisor đang xử lý...",
+    "inputPlaceholder": "Hỏi về thiết kế bảng, index, chuẩn hóa...",
+    "advise": "Tư vấn",
+    "suggestions": {
+      "missingPrimaryKey": "Bảng nào thiếu primary key?",
+      "hotPathIndex": "Cần thêm index gì cho join hot path?",
+      "normalization": "Schema này đã chuẩn hóa chưa?"
+    }
+  },
+  "dataModel": {
+    "searchTable": "Tìm bảng",
+    "tableCount_one": "{{count}} bảng",
+    "tableCount_other": "{{count}} bảng",
+    "fitView": "Vừa khung nhìn",
+    "autoLayout": "Tự sắp xếp",
+    "saved": "Đã lưu",
+    "unsaved": "Chưa lưu",
+    "loadingSchema": "Đang tải schema...",
+    "databaseUnavailable": "Không truy cập được database",
+    "schemaTitle": "Schema {{name}}",
+    "noTablesFound": "Không tìm thấy bảng nào.",
+    "resizeInspector": "Đổi kích thước bảng inspector",
+    "resizePanel": "Đổi kích thước panel",
+    "columnCount_one": "{{count}} cột",
+    "columnCount_other": "{{count}} cột",
+    "junction": "Bảng nối",
+    "rowsUnavailable": "chưa có số dòng",
+    "rowCount_one": "{{formatted}} dòng",
+    "rowCount_other": "{{formatted}} dòng",
+    "closeInspector": "Đóng inspector",
+    "columns": "Cột",
+    "defaultValue": "mặc định",
+    "relationships": "Quan hệ",
+    "references": "Tham chiếu",
+    "referencedBy": "Được tham chiếu bởi",
+    "manyToMany": "Nhiều-nhiều",
+    "loadingPreview": "Đang tải preview...",
+    "previewDataSample_one": "Xem dữ liệu ({{count}} mẫu)",
+    "previewDataSample_other": "Xem dữ liệu ({{count}} mẫu)",
+    "previewData": "Dữ liệu preview",
+    "previewRows_one": "{{formatted}}/{{total}} dòng",
+    "previewRows_other": "{{formatted}}/{{total}} dòng",
+    "loadingSampleRows_one": "Đang tải {{count}} dòng mẫu...",
+    "loadingSampleRows_other": "Đang tải {{count}} dòng mẫu...",
+    "noPreviewColumns": "Không có cột preview.",
+    "emptyTable": "Bảng rỗng.",
+    "via": "qua"
+  },
+  "connectionForm": {
+    "editTitle": "Sửa kết nối",
+    "newTitle": "Kết nối mới",
+    "fields": {
+      "name": "Tên",
+      "type": "Loại",
+      "host": "Host",
+      "port": "Port",
+      "username": "Username",
+      "password": "Mật khẩu",
+      "passwordEdit": "Mật khẩu (để trống để giữ hiện tại)",
+      "database": "Database",
+      "sslMode": "Chế độ SSL",
+      "databaseFilePath": "Đường dẫn file database"
+    },
+    "placeholders": {
+      "name": "Database của tôi"
+    },
+    "test": {
+      "success": "Kết nối thành công",
+      "failed": "Kết nối thất bại: {{error}}"
+    },
+    "dbTypes": {
+      "postgresql": "PostgreSQL",
+      "mysql": "MySQL",
+      "sqlite": "SQLite"
+    }
+  }
+}

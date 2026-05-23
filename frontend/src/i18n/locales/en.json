@@ -1,0 +1,905 @@
+{
+  "common": {
+    "appName": "SQL Agents",
+    "tagline": "Multi-Agent NL→SQL",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "confirm": "Confirm",
+    "back": "Back",
+    "processing": "Processing...",
+    "stop": "Stop",
+    "send": "Send",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "ok": "OK",
+    "error": "Error",
+    "success": "Success",
+    "test": "Test",
+    "create": "Create",
+    "unknownError": "unknown error",
+    "none": "None",
+    "notAvailable": "N/A",
+    "yes": "yes",
+    "no": "no",
+    "on": "On",
+    "off": "Off"
+  },
+  "auth": {
+    "loginTitle": "SQL AGENTS",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "orContinueWith": "or continue with",
+    "newHere": "New here?",
+    "createAccount": "Create an account",
+    "createAccountTitle": "Create Account",
+    "creatingAccount": "Creating...",
+    "alreadyHaveAccount": "Already have an account?",
+    "nameOptional": "Name (optional)",
+    "confirmPassword": "Confirm password",
+    "passwordMinPlaceholder": "Password (min 8 chars)",
+    "passwordsDontMatch": "Passwords don't match",
+    "passwordMinError": "Password must be at least 8 characters",
+    "passwordMaxError": "Password is too long. Use 72 bytes or fewer.",
+    "emailAlreadyRegistered": "This email is already registered. Please sign in instead.",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPassword": "Please enter a valid password.",
+    "invalidName": "Name is too long.",
+    "tooManyRegistrations": "Too many registration attempts. Please wait a bit and try again.",
+    "registrationFailed": "Registration failed",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithGithub": "Continue with GitHub",
+    "logout": "Logout",
+    "logoutAll": "Sign out of all devices",
+    "logoutAllConfirm": "Sign out of every active session on all devices?",
+    "loggingIn": "Signing in...",
+    "loginSuccess": "Signed in, redirecting...",
+    "loginError": "Login failed"
+  },
+  "home": {
+    "kicker": "Research project · Routing-based agents",
+    "heroTitle1": "Ask in",
+    "heroTitleVi": "plain language",
+    "heroTitle2": ", get answers in",
+    "heroTitleSQL": "SQL",
+    "heroDescription": "A multi-agent system that turns everyday questions into SQL queries, runs them on your database and explains the results — no syntax knowledge required.",
+    "ctaStart": "Get started",
+    "ctaWorkspace": "Open Workspace",
+    "ctaPickDb": "Pick a database",
+    "ctaSeeFeatures": "See features",
+    "loginHint": "Sign in with Google or GitHub · Free for research",
+    "demoLabel": "Workspace · live preview",
+    "demoUserMsg": "Top 5 best-selling products in Q1 this year?",
+    "demoOrchMsg": "Routing to SQL Agent — needs a data query.",
+    "demoAnalysisMsg": "3 of the top 5 are accessories — up 38% year-over-year.",
+    "featuresKicker": "Features",
+    "featuresTitle": "Each agent its job, one combined answer",
+    "stepsKicker": "Workflow",
+    "stepsTitle": "Three steps from question to insight",
+    "ctaCloseTitle": "Ready to talk to your data?",
+    "ctaCloseDescAuthed": "Your account is ready. Open the workspace and start querying.",
+    "ctaCloseDescGuest": "Sign in in 10 seconds — no credit card, no install required.",
+    "footerProject": "SQL Agents · Undergraduate thesis",
+    "features": {
+      "orchestrator": {
+        "title": "Orchestrator",
+        "desc": "Classifies questions and dispatches to the right agent — SQL, analysis, schema advice or brainstorm."
+      },
+      "sql": {
+        "title": "SQL Agent",
+        "desc": "ReAct agent that reads the schema, writes safe queries and runs them on Postgres / MySQL / SQLite."
+      },
+      "schema": {
+        "title": "Schema Advisor",
+        "desc": "Suggests improvements to tables, foreign keys and indexes based on real query patterns."
+      },
+      "analysis": {
+        "title": "Analysis",
+        "desc": "Explains results in natural language with inline tables and charts ready to share."
+      },
+      "brainstorm": {
+        "title": "Brainstorm",
+        "desc": "Suggests follow-up questions based on schema and conversation history."
+      },
+      "multiDb": {
+        "title": "Multi-Database",
+        "desc": "Save many connections, switch fast; credentials are encrypted with Fernet."
+      }
+    },
+    "steps": {
+      "1": {
+        "title": "Connect database",
+        "desc": "Add a Postgres / MySQL / SQLite connection. Passwords are encrypted before storage."
+      },
+      "2": {
+        "title": "Ask a question",
+        "desc": "Use English or Vietnamese. The orchestrator decides which agent to call."
+      },
+      "3": {
+        "title": "Get results",
+        "desc": "See SQL, data tables and explanations — with suggested follow-up questions."
+      }
+    }
+  },
+  "databases": {
+    "title": "Database Connections",
+    "addConnection": "Add Connection",
+    "openWorkspace": "Open Workspace",
+    "useThis": "Use This",
+    "active": "Active",
+    "deleteConfirm": "Delete connection \"{{name}}\"?",
+    "loading": "Loading...",
+    "empty": {
+      "title": "No connections yet",
+      "desc": "Add your first database to start chatting with your data."
+    }
+  },
+  "userMenu": {
+    "switchDatabase": "Switch Database",
+    "adminSchema": "Internal Schema",
+    "adminUsers": "User Management",
+    "help": "Help",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "help": {
+    "title": "Help & Documentation",
+    "home": "Home",
+    "needHelp": "Need help?",
+    "topicsLabel": "Topics"
+  },
+  "admin": {
+    "landing": {
+      "title": "Administration",
+      "schemaDesc": "View and inspect internal application tables, columns, foreign keys, and relationships in a visual ERD canvas.",
+      "usersDesc": "Search, filter, and manage user accounts — assign roles, reset passwords, or deactivate accounts.",
+      "footerNote": "Admin tools are only visible to users with the admin role."
+    },
+    "schema": {
+      "title": "Internal Schema",
+      "refresh": "Refresh",
+      "schema": "Schema",
+      "tables": "Tables",
+      "rows": "Rows",
+      "primaryKeys": "Primary Keys",
+      "internal": "Internal",
+      "inventory": "Inventory",
+      "searchPlaceholder": "Search tables, columns, keys",
+      "allTables": "All Tables",
+      "internalBadge": "internal",
+      "noTable": "No table selected",
+      "noInternalTables": "No internal tables found in this schema.",
+      "noMatches": "No matching internal tables",
+      "columns": "Columns",
+      "foreignKeys": "Foreign Keys",
+      "incoming": "Incoming",
+      "outgoing": "Outgoing",
+      "noForeignKeys": "No foreign keys",
+      "domains": {
+        "identity": "Identity & Tenant",
+        "connections": "Connections",
+        "conversations": "Conversation Logs",
+        "knowledge": "Knowledge & Dashboards",
+        "memory": "Memory",
+        "audit": "Audit & Retention",
+        "other": "Other"
+      },
+      "col": {
+        "name": "Name",
+        "type": "Type",
+        "nullable": "Nullable",
+        "key": "Key",
+        "column": "Column",
+        "references": "References"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "search": "Search",
+      "role": "Role",
+      "status": "Status",
+      "any": "Any",
+      "apply": "Apply",
+      "empty": "No users found",
+      "you": "you",
+      "statusActive": "Active",
+      "statusInactive": "Disabled",
+      "pagination": "Page {{page}} / {{totalPages}} - {{total}} users",
+      "prev": "Prev",
+      "next": "Next",
+      "col": {
+        "email": "Email",
+        "name": "Name",
+        "role": "Role",
+        "status": "Status",
+        "lastSeen": "Last seen",
+        "actions": "Actions"
+      },
+      "action": {
+        "view": "View",
+        "promote": "Make admin",
+        "demote": "Demote",
+        "deactivate": "Disable",
+        "reactivate": "Enable",
+        "forceLogout": "Force logout",
+        "resetPassword": "Reset password",
+        "delete": "Delete"
+      },
+      "confirm": {
+        "deactivate": "Disable {{email}}? They will be logged out and cannot sign in.",
+        "forceLogout": "Force logout {{email}} from all sessions?",
+        "resetPassword": "Enter a temporary password for {{email}}.",
+        "delete": "Delete {{email}}? This is irreversible.",
+        "promote": "Grant ADMIN role to {{email}}? They will have full administrative privileges, including managing other users.",
+        "demote": "Revoke admin role from {{email}}? They will be downgraded to a regular user.",
+        "promoteTitle": "Confirm ADMIN role grant",
+        "promoteWarning": "You are about to grant ADMIN privileges to this user. They will have full administrative control, including managing other users.",
+        "promotePrompt": "Type the user's email to confirm:",
+        "promoteMismatch": "Email does not match.",
+        "promoteAction": "Grant ADMIN"
+      },
+      "detail": {
+        "title": "User Detail",
+        "hasPassword": "Has password",
+        "oauth": "OAuth",
+        "activeSessions": "Active sessions",
+        "connections": "Connections",
+        "created": "Created",
+        "deactivated": "Deactivated"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back",
+    "subtitle": "Personal preferences, model provider access, and account controls in one place.",
+    "nav": {
+      "title": "Sections",
+      "display": "Language and theme",
+      "models": "Mode, keys, catalog",
+      "account": "Profile and sessions"
+    },
+    "sections": {
+      "display": "Display",
+      "models": "Model Providers",
+      "account": "Account"
+    },
+    "display": {
+      "sectionDesc": "Keep the interface readable for your working environment.",
+      "language": "Language",
+      "languageDesc": "Display language across the whole app.",
+      "theme": "Theme",
+      "themeDesc": "Choose the color mode for the app.",
+      "themes": {
+        "default": "Default",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "hexGrid": "Hex grid effect",
+      "hexGridDesc": "Toggle the decorative grid layer on the app background.",
+      "on": "On",
+      "off": "Off"
+    },
+    "account": {
+      "sectionDesc": "Review your identity and session controls.",
+      "profile": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "memberSince": "Member since",
+      "linkedAccounts": "Linked accounts",
+      "noLinked": "No accounts linked yet.",
+      "dangerZone": "Danger zone",
+      "logoutAllDesc": "Revoke every active session on all devices (including this one)."
+    },
+    "models": {
+      "sectionDesc": "Choose one provider mode, then expose only the models you want in Workspace Tweaks.",
+      "providerMode": "Provider mode",
+      "directMode": "Direct Providers",
+      "directModeDesc": "Use OpenAI, Anthropic Claude, and Google Gemini keys directly.",
+      "openrouterModeDesc": "Use one OpenRouter key and only OpenRouter model IDs.",
+      "directActive": "Direct providers active",
+      "openrouterActive": "OpenRouter exclusive",
+      "openrouterExclusive": "OpenRouter mode is exclusive: direct OpenAI, Claude, and Gemini keys are disabled at runtime.",
+      "directExclusive": "Direct mode uses OpenAI, Claude, and Gemini keys; OpenRouter models are disabled.",
+      "providerKeys": "Provider API Keys",
+      "configured": "configured",
+      "disabledInMode": "Disabled in current provider mode",
+      "disabledInput": "disabled in current mode",
+      "keySaved": "Provider key saved.",
+      "keyDeleted": "Provider key deleted.",
+      "test": "Test",
+      "testOk": "Provider test succeeded.",
+      "testFailed": "Provider test failed: {{error}}",
+      "modeSaved": "Provider mode updated.",
+      "catalog": "Model Catalog",
+      "catalogDesc": "Enabled models appear in Workspace Tweaks. Recommended models can still appear even when disabled.",
+      "catalogSaved": "Model catalog updated.",
+      "enabled": "enabled",
+      "searchModels": "Search models or providers...",
+      "defaults": "Defaults",
+      "enableAll": "Enable all",
+      "active": "Active",
+      "noMatches": "No models match the current search."
+    }
+  },
+  "workspace": {
+    "loading": "Loading workspace...",
+    "footerLabel": "Workspace",
+    "tweaks": "Tweaks",
+    "tweaksTitle": "Tweaks",
+    "schemaSidebar": "Data Model Schema",
+    "resultsPanel": "Results Panel",
+    "historySidebar": "History Sidebar",
+    "memory": "Memory",
+    "newThread": "New Thread",
+    "agentMode": "Agent Mode",
+    "agentModels": "Agent Models",
+    "jumpToScreen": "Jump to Screen",
+    "recommend": "recommend",
+    "nav": {
+      "agents": "Agents",
+      "importTables": "Tables",
+      "orchestrator": "Orchestrator",
+      "sql": "SQL Agent",
+      "datamodel": "Data Model",
+      "analysis": "Analysis",
+      "schema": "Schema",
+      "brainstorm": "Brainstorm",
+      "planner": "Planner",
+      "knowledge": "Knowledge",
+      "dashboard": "Dashboard"
+    },
+    "header": {
+      "goToWorkspace": "Go to workspace"
+    }
+  },
+  "importTables": {
+    "title": "Workspace Tables",
+    "configured": "Configured",
+    "defaultScope": "Full schema",
+    "schema": "Schema",
+    "selectedSummary": "{{selected}} / {{total}} tables",
+    "searchPlaceholder": "Search tables or columns...",
+    "refresh": "Refresh",
+    "selectAll": "Select all",
+    "clearSelection": "Clear",
+    "save": "Save import",
+    "saving": "Saving",
+    "unsaved": "Unsaved",
+    "loading": "Loading table inventory...",
+    "defaultHint": "No custom import scope yet, so the workspace is using every available table.",
+    "configuredHint": "Agents, Data Model, and previews only see imported tables.",
+    "loadError": "Could not load table inventory",
+    "saveError": "Could not save imported tables",
+    "table": "Table",
+    "columns": "Columns",
+    "rows": "Rows",
+    "primaryKeys": "PK",
+    "foreignKeys": "FK",
+    "status": "Status",
+    "imported": "Imported",
+    "notImported": "Hidden",
+    "noTables": "No tables in this schema.",
+    "noMatches": "No tables match the current filter."
+  },
+  "knowledge": {
+    "title": "Knowledge",
+    "subtitle": "Instructions and example Question/SQL pairs that augment the agent's prompt",
+    "tabs": {
+      "instructions": "Instructions",
+      "sqlPairs": "Question / SQL Pairs"
+    },
+    "actions": {
+      "add": "Add",
+      "clearSelection": "Clear selection",
+      "deleteSelected": "Delete selected",
+      "clearFilters": "Clear filters"
+    },
+    "confirmDelete": "Delete this knowledge item?",
+    "instructions": {
+      "heading": "Custom Instructions",
+      "help": "Free-form directives that guide how the agent generates SQL and answers your questions.",
+      "empty": "No instructions yet. Add one to give the agent persistent guidance.",
+      "default": "Default",
+      "scoped_one": "Triggers on {{count}} keyword",
+      "scoped_other": "Triggers on {{count}} keywords",
+      "scoped": "Triggers on {{count}} keywords",
+      "fieldText": "Instruction",
+      "textPlaceholder": "e.g. Always express revenue figures in thousands of USD and round to two decimals.",
+      "applyAlways": "Apply this instruction to every question",
+      "applyAlwaysHelp": "Default instructions are injected into the agent prompt for all queries.",
+      "fieldKeywords": "Trigger keywords (one per line)",
+      "keywordsPlaceholder": "revenue\nrefund\nchurn",
+      "keywordsHelp": "If the user's question contains any of these keywords, this instruction is applied. Leave empty to make it default."
+    },
+    "sqlPairs": {
+      "heading": "Question / SQL Pairs",
+      "help": "Concrete examples that show the agent how you expect specific questions to be answered.",
+      "empty": "No examples yet. Add a Q/SQL pair to teach the agent your conventions.",
+      "questionLabel": "Question",
+      "sqlLabel": "SQL",
+      "questionPlaceholder": "Top 5 best-selling products in Q1 this year?",
+      "sqlPlaceholder": "SELECT product_id, SUM(quantity) AS sold\nFROM orders\nWHERE order_date BETWEEN '2026-01-01' AND '2026-03-31'\nGROUP BY product_id\nORDER BY sold DESC\nLIMIT 5;",
+      "sqlOptionalHelp": "SQL is optional. Save just the question now and add SQL later.",
+      "draftLabel": "Draft",
+      "noSqlYet": "(no SQL yet — saved as a draft from Brainstorm)",
+      "selectAll": "Select all",
+      "selectOne": "Select pair",
+      "selectedCount_one": "{{count}} selected",
+      "selectedCount_other": "{{count}} selected",
+      "confirmDeleteSelected_one": "Delete {{count}} selected Question/SQL pair?",
+      "confirmDeleteSelected_other": "Delete {{count}} selected Question/SQL pairs?",
+      "filters": {
+        "searchPlaceholder": "Search question or SQL...",
+        "status": "Status",
+        "allStatuses": "All",
+        "draftOnly": "Draft",
+        "completeOnly": "Complete",
+        "created": "Created",
+        "allTime": "All time",
+        "today": "Today",
+        "last7Days": "Last 7 days",
+        "last30Days": "Last 30 days",
+        "sort": "Sort",
+        "updatedNewest": "Updated newest",
+        "createdNewest": "Created newest",
+        "questionAsc": "Question A-Z",
+        "resultCount": "{{count}} / {{total}} shown",
+        "empty": "No Question/SQL pairs match the current filters."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "tileCount_one": "{{count}} tile",
+    "tileCount_other": "{{count}} tiles",
+    "autoRefresh": "Auto-refresh",
+    "seconds": "sec",
+    "refreshAll": "Refresh all",
+    "refresh": "Refresh",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "loadingData": "Running query...",
+    "noData": "(query returned no rows)",
+    "lastUpdated": "Updated {{time}}",
+    "confirmDelete": "Remove this tile from the dashboard?",
+    "empty": {
+      "title": "No tiles yet",
+      "desc": "Open the chat, ask a data question, and click the Pin icon next to the SQL on the agent's reply. Pinned queries appear here as live tiles."
+    },
+    "tile": {
+      "types": {
+        "table": "Table",
+        "bar": "Bar chart",
+        "number": "KPI"
+      }
+    },
+    "editor": {
+      "title": "Title",
+      "type": "Tile type",
+      "valueField": "Value field",
+      "xField": "X axis (label)",
+      "yField": "Y axis (value)"
+    }
+  },
+  "chat": {
+    "suggestions": {
+      "totalRowsByTable": "Total rows in each table?",
+      "latestRecords": "List the 5 latest records.",
+      "schemaTableCount": "How many tables are in the public schema?",
+      "autoInsight": "Find one useful insight in this database.",
+      "autoSql": "Which table has the most recent activity?",
+      "autoSchema": "Review the schema for risky joins or missing indexes.",
+      "sqlCountByGroup": "Count active records grouped by the most relevant category.",
+      "sqlLatestRecords": "Show the latest 10 records with readable columns.",
+      "sqlTopMetric": "Rank the top 5 items by the main numeric metric.",
+      "analysisTrend": "Summarize the main trend and explain what changed.",
+      "analysisOutliers": "Find recent outliers and explain why they stand out.",
+      "analysisDrivers": "Which segment drives the biggest difference?",
+      "schemaIndexes": "Which foreign keys or filters need indexes?",
+      "schemaKeys": "Which tables are missing primary keys or clear relationships?",
+      "schemaNaming": "Point out naming or normalization issues.",
+      "plannerDecompose": "Plan a multi-step workflow to find the most useful insight.",
+      "plannerMixed": "Query the data and analyze why the metric changed.",
+      "plannerCompareExplain": "Compare two periods, then explain the main driver."
+    },
+    "cancelledByUser": "Stopped by user.",
+    "empty": {
+      "title": "Start session",
+      "description": "Ask a question in natural language. The Orchestrator will choose the right agent."
+    },
+    "emptyByAgent": {
+      "orchestrator": {
+        "title": "Ask naturally",
+        "description": "Use Auto when the task might need routing between SQL, analysis, schema review, or brainstorm."
+      },
+      "sql": {
+        "title": "Ask for data",
+        "description": "Name a metric, filter, grouping, or table. The SQL Agent will run a read-only query and show results."
+      },
+      "analysis": {
+        "title": "Ask for interpretation",
+        "description": "Ask about trends, outliers, comparisons, or drivers. Include a period or metric when you know it."
+      },
+      "schema": {
+        "title": "Ask for schema review",
+        "description": "Ask about keys, indexes, joins, naming, or normalization. Suggested DDL is never executed automatically."
+      },
+      "planner": {
+        "title": "Plan mode",
+        "description": "Use Planner for compound multi-step questions: decompose the task, call SQL/Analysis specialists, then synthesize one answer."
+      }
+    },
+    "route": "route",
+    "guarded": "guarded",
+    "dbFreshness": {
+      "changed": "DB changed",
+      "baseline": "New DB",
+      "unchanged": "DB stable",
+      "unknown": "DB unknown"
+    },
+    "dbFreshnessHint": {
+      "changed": "The database changed since the previous turn. The agent must call tools before answering with fresh data/schema.",
+      "baseline": "This is the first database fingerprint in this conversation. The agent must call tools to establish the current state.",
+      "unchanged": "The database matches the previous turn. The agent may reuse context for direct follow-ups.",
+      "unknown": "The database state could not be verified. The agent is forced to call tools to avoid stale answers.",
+      "tables": "{{count}} tables",
+      "rows": "estimated {{count}} rows"
+    },
+    "toolCalls_one": "{{count}} tool call",
+    "toolCalls_other": "{{count}} tool calls",
+    "agentProcessing": "{{agent}} is processing...",
+    "viewResults_one": "View results ({{count}} row)",
+    "viewResults_other": "View results ({{count}} rows)",
+    "copySql": "Copy SQL",
+    "inputPlaceholder": "Ask a question in natural language... (Enter to send)",
+    "avatar": {
+      "user": "User message",
+      "notice": "Notice output",
+      "agent": "Agent output"
+    },
+    "copyContent": "Copy content",
+    "saveQA": "Save Q+SQL",
+    "saveQATooltip": "Save this question and SQL to Knowledge",
+    "savedToKnowledge": "Saved",
+    "saveQAError": "Save failed",
+    "pinToDashboard": "Pin",
+    "pinToDashboardTooltip": "Pin this query to the Dashboard",
+    "pinned": "Pinned",
+    "pinModal": {
+      "title": "Pin to Dashboard",
+      "tileTitle": "Tile title",
+      "tileType": "Tile type",
+      "confirm": "Pin"
+    },
+    "processingSuggestions": "Processing suggestions...",
+    "scopeNotice": {
+      "title": "Out of scope"
+    },
+    "chooseAgent": "Choose agent",
+    "clearDraft": "Clear draft",
+    "reusePrompt": "Reuse",
+    "jumpToLatest": "Jump to latest",
+    "phase": {
+      "routing": "Routing",
+      "thinking": "Thinking",
+      "using_tool": "Using tool",
+      "showing_result": "Showing result",
+      "awaiting_approval": "Awaiting plan approval",
+      "done": "Done",
+      "error": "Error",
+      "cancelled": "Stopped"
+    },
+    "status": {
+      "tool": "tool: {{tool}}",
+      "elapsed": "{{elapsed}} elapsed"
+    },
+    "routing": {
+      "scopeGuardrail": "scope guardrail",
+      "directAgent": "Direct {{agent}} mode",
+      "autoRoute": "Automatic routing",
+      "completed": "completed",
+      "streamError": "stream error"
+    }
+  },
+  "history": {
+    "title": "Conversation History",
+    "newConversation": "New Conversation",
+    "searchPlaceholder": "Search by title...",
+    "empty": "No conversations yet",
+    "rename": "Rename",
+    "delete": "Delete",
+    "renamePrompt": "New conversation title:",
+    "deleteConfirm": "Delete conversation \"{{title}}\"?",
+    "collapse": "Collapse conversation history",
+    "expand": "Expand conversation history",
+    "rail": "History",
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "turnCount_one": "{{count}} turn",
+    "turnCount_other": "{{count}} turns",
+    "loadError": "Could not load conversation",
+    "renameError": "Could not rename conversation",
+    "deleteError": "Could not delete conversation"
+  },
+  "orchestrator": {
+    "agents": {
+      "orchestrator": {
+        "label": "ORCHESTRATOR",
+        "desc": "Small-talk · Route · Dispatch"
+      },
+      "sql": {
+        "label": "SQL AGENT",
+        "desc": "NL→SQL · Execute · Retry"
+      },
+      "analysis": {
+        "label": "ANALYSIS AGENT",
+        "desc": "Interpret · Trend · Compare"
+      },
+      "schema": {
+        "label": "SCHEMA AGENT",
+        "desc": "Design · Index · Normalize"
+      },
+      "brainstorm": {
+        "label": "BRAINSTORM AGENT",
+        "desc": "Suggest · Explore · Follow-up"
+      },
+      "planner": {
+        "label": "PLANNER AGENT",
+        "desc": "Plan · Dispatch · Synthesize"
+      }
+    },
+    "routingDetails": "Routing Details",
+    "fields": {
+      "question": "Question",
+      "intent": "Intent",
+      "agent": "Agent",
+      "method": "Method",
+      "reason": "Reason"
+    },
+    "metrics": {
+      "confidence": "Confidence",
+      "latency": "Latency"
+    },
+    "latency": {
+      "fast": "Very fast",
+      "normal": "Normal",
+      "slow": "A bit slow",
+      "verySlow": "Slow"
+    },
+    "node": {
+      "intentClassification": "Intent Classification",
+      "rulesFallback": "Rules → LLM fallback"
+    },
+    "classifying": "Classifying...",
+    "calls_one": "call",
+    "calls_other": "calls",
+    "sharedTools": "Shared Tools:",
+    "routePlaceholder": "Try a question - call /api/route to see which agent the Orchestrator chooses...",
+    "route": "Route",
+    "routing": "Routing...",
+    "routingLog_one": "Routing Log - {{count}} request",
+    "routingLog_other": "Routing Log - {{count}} requests",
+    "avg": "Avg",
+    "successRate": "Success",
+    "table": {
+      "input": "Input",
+      "intent": "Intent",
+      "agent": "Agent",
+      "latency": "Latency",
+      "status": "Status"
+    },
+    "emptyLog": "No requests yet. Ask in SQL Agent or try routing in the box above."
+  },
+  "charts": {
+    "caption": "Chart",
+    "loading": "Building chart...",
+    "invalidSpec": "invalid chart spec",
+    "currencyVnd": "VND {{value}}",
+    "currencyVndB": "VND {{value}}B"
+  },
+  "analysis": {
+    "title": "Analysis Agent",
+    "empty": {
+      "prefix": "Ask about",
+      "trends": "trends",
+      "compare": "comparisons",
+      "causes": "causes",
+      "suffix": "The agent will run SQL and interpret the result."
+    },
+    "queriesExecuted_one": "{{count}} query executed",
+    "queriesExecuted_other": "{{count}} queries executed",
+    "processing": "Analysis Agent is processing...",
+    "inputPlaceholder": "Ask about trends, comparisons, causes...",
+    "analyze": "Analyze",
+    "suggestions": {
+      "monthlyTrend": "Monthly trend?",
+      "groupComparison": "Compare between groups?",
+      "recentOutliers": "Top recent outliers?"
+    }
+  },
+  "brainstorm": {
+    "categories": {
+      "trend": "Trends & Time",
+      "compare": "Compare & Segment",
+      "anomaly": "Anomalies & Risk",
+      "opportunity": "Opportunity & Optimization",
+      "fallback": "Topic"
+    },
+    "defaultPrompt": "Suggest follow-up questions based on the current schema. Return valid JSON in the required format.",
+    "sidebarTitle": "Suggestions by topic",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "notGenerated": "Not generated",
+    "savedCount_one": "Saved ({{count}})",
+    "savedCount_other": "Saved ({{count}})",
+    "title": "Brainstorm Agent",
+    "goal": "Goal: create follow-ups from the real schema",
+    "hintPlaceholder": "(optional) topic hint...",
+    "generating": "Generating...",
+    "regenerate": "+ Regenerate",
+    "generate": "+ Generate suggestions",
+    "processing": "Brainstorm Agent is suggesting...",
+    "empty": {
+      "title": "Start",
+      "prefix": "Click",
+      "suffix": "so Brainstorm Agent reads the schema and proposes questions."
+    },
+    "invalidJson": "Agent returned data in an invalid JSON format. Raw output:",
+    "saved": "Saved",
+    "saveToKnowledge": "Save this question to Knowledge",
+    "savedToKnowledge": "Already saved to Knowledge",
+    "askNow": "Ask now"
+  },
+  "planner": {
+    "inputPlaceholder": "Ask a multi-step question that needs planning, SQL, and analysis...",
+    "run": "Plan",
+    "modeToggleLabel": "Plan mode",
+    "approvalReady": "I drafted a plan. Approve it before SQL/Analysis runs.",
+    "approvalFailed": "Planner could not produce a valid plan.",
+    "clarificationFallback": "Planner needs more context before drafting the plan.",
+    "clarificationTitle": "More Context Needed",
+    "clarificationRouteReason": "Planner needs more context before running SQL/Analysis",
+    "approvalRouteReason": "Plan preview awaiting user approval",
+    "approvedRouteReason": "User approved the plan",
+    "approvalTitle": "Plan to execute",
+    "hidePlan": "Hide",
+    "showPlan": "Show",
+    "waitingForApproval": "Waiting for approval",
+    "dependsOn": "Depends on step",
+    "approveAndRun": "Approve and run",
+    "rejectPlan": "Cancel plan",
+    "rejected": "Plan cancelled. No SQL/Analysis was executed."
+  },
+  "results": {
+    "empty": {
+      "title": "No results yet",
+      "line1": "Ask a question so SQL Agent",
+      "line2": "can create and run a query"
+    },
+    "tabs": {
+      "results_one": "Results ({{count}})",
+      "results_other": "Results ({{count}})",
+      "sql": "SQL",
+      "meta": "Meta"
+    },
+    "emptyResult": "(empty result)",
+    "generatedSql": "Generated SQL",
+    "noSqlCaptured": "(no SQL captured)",
+    "meta": {
+      "agent": "Agent",
+      "time": "Time",
+      "rows": "Rows",
+      "truncated": "Truncated",
+      "model": "Model"
+    }
+  },
+  "schema": {
+    "title": "Schema - {{name}}",
+    "tableCountWithDb_one": "{{count}} table · {{db}}",
+    "tableCountWithDb_other": "{{count}} tables · {{db}}",
+    "loading": "Loading schema...",
+    "connectionError": "Could not connect to DB",
+    "empty": "(empty schema)",
+    "down": "Down",
+    "connected": "Connected"
+  },
+  "schemaAdvisor": {
+    "title": "Schema Advisor",
+    "recommendedSql": "Recommended SQL",
+    "empty": {
+      "prefix": "Ask about",
+      "tableDesign": "table design",
+      "indexes": "indexes",
+      "normalization": "normalization",
+      "dataTypes": "data types"
+    },
+    "toolCalls_one": "{{count}} schema tool call",
+    "toolCalls_other": "{{count}} schema tool calls",
+    "processing": "Schema Advisor is processing...",
+    "inputPlaceholder": "Ask about table design, indexes, normalization...",
+    "advise": "Advise",
+    "suggestions": {
+      "missingPrimaryKey": "Which tables are missing primary keys?",
+      "hotPathIndex": "Which indexes should be added for hot joins?",
+      "normalization": "Is this schema normalized?"
+    }
+  },
+  "dataModel": {
+    "searchTable": "Search table",
+    "tableCount_one": "{{count}} table",
+    "tableCount_other": "{{count}} tables",
+    "fitView": "Fit view",
+    "autoLayout": "Auto layout",
+    "saved": "Saved",
+    "unsaved": "Unsaved",
+    "loadingSchema": "Loading schema...",
+    "databaseUnavailable": "Database unavailable",
+    "schemaTitle": "Schema {{name}}",
+    "noTablesFound": "No tables found.",
+    "resizeInspector": "Resize table inspector",
+    "resizePanel": "Resize panel",
+    "columnCount_one": "{{count}} column",
+    "columnCount_other": "{{count}} columns",
+    "junction": "Junction",
+    "rowsUnavailable": "rows n/a",
+    "rowCount_one": "{{formatted}} row",
+    "rowCount_other": "{{formatted}} rows",
+    "closeInspector": "Close inspector",
+    "columns": "Columns",
+    "defaultValue": "default",
+    "relationships": "Relationships",
+    "references": "References",
+    "referencedBy": "Referenced by",
+    "manyToMany": "Many-to-many",
+    "loadingPreview": "Loading preview...",
+    "previewDataSample_one": "Preview data ({{count}} sample)",
+    "previewDataSample_other": "Preview data ({{count}} samples)",
+    "previewData": "Preview Data",
+    "previewRows_one": "{{formatted}}/{{total}} row",
+    "previewRows_other": "{{formatted}}/{{total}} rows",
+    "loadingSampleRows_one": "Loading {{count}} sample row...",
+    "loadingSampleRows_other": "Loading {{count}} sample rows...",
+    "noPreviewColumns": "No preview columns.",
+    "emptyTable": "Empty table.",
+    "via": "via"
+  },
+  "connectionForm": {
+    "editTitle": "Edit Connection",
+    "newTitle": "New Connection",
+    "fields": {
+      "name": "Name",
+      "type": "Type",
+      "host": "Host",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "passwordEdit": "Password (empty keeps current)",
+      "database": "Database",
+      "sslMode": "SSL mode",
+      "databaseFilePath": "Database file path"
+    },
+    "placeholders": {
+      "name": "My database"
+    },
+    "test": {
+      "success": "Connection successful",
+      "failed": "Connection failed: {{error}}"
+    },
+    "dbTypes": {
+      "postgresql": "PostgreSQL",
+      "mysql": "MySQL",
+      "sqlite": "SQLite"
+    }
+  }
+}
